@@ -52,6 +52,9 @@ function AppContent() {
       setIsLoading(true);
       const newHash = window.location.hash || '#/';
       
+      // Scroll to top immediately on navigation trigger
+      window.scrollTo(0, 0);
+      
       // Sync state
       setCurrentRoute(newHash);
       if (newHash.startsWith('#/category/')) {
@@ -63,6 +66,8 @@ function AppContent() {
 
       transitionTimer = setTimeout(() => {
         setIsLoading(false);
+        // Double-check scroll position once loader hides and DOM is ready
+        window.scrollTo(0, 0);
       }, 550);
     };
 

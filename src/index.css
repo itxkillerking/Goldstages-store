@@ -189,6 +189,7 @@ button, input, textarea, select {
   letter-spacing: 0.1em;
   background: linear-gradient(135deg, hsl(var(--text-silk)) 40%, hsl(var(--amber-gold)) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -731,6 +732,7 @@ button, input, textarea, select {
   padding: 1px;
   background: linear-gradient(180deg, rgba(185, 134, 32, 0.35), transparent);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
@@ -748,14 +750,19 @@ button, input, textarea, select {
   height: 250px;
   border-radius: 12px;
   overflow: hidden;
-  background-color: #0d0d0f;
+  background-color: #ffffff; /* White background to match the card and eliminate harsh dark boxes */
+  border: 1px solid var(--border-dim);
+  padding: 0.5rem;
   margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Prevent cropping/cutting of premium product images */
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
