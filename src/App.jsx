@@ -32,7 +32,7 @@ function AppContent() {
   const { currentUser, addToCart } = useCart();
   const [activeCategory, setActiveCategory] = useState('All');
   const [currentRoute, setCurrentRoute] = useState('#/');
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [pendingProduct, setPendingProduct] = useState(null);
@@ -100,15 +100,8 @@ function AppContent() {
     } else if (hash === '#/') {
       setActiveCategory('All');
     }
-    
-    const mountTimer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-
-    let transitionTimer;
 
     const handleHashChange = () => {
-      setIsLoading(true);
       const newHash = window.location.hash || '#/';
       
       // Auto close menus/overlays on navigation trigger
@@ -125,17 +118,10 @@ function AppContent() {
       } else if (newHash === '#/') {
         setActiveCategory('All');
       }
-
-      transitionTimer = setTimeout(() => {
-        setIsLoading(false);
-        window.scrollTo(0, 0);
-      }, 550);
     };
 
     window.addEventListener('hashchange', handleHashChange);
     return () => {
-      clearTimeout(mountTimer);
-      if (transitionTimer) clearTimeout(transitionTimer);
       window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
@@ -210,7 +196,7 @@ function AppContent() {
     },
     {
       name: "Men's Small Leather Goods",
-      image: "/mens-wallet/IMG-20260613-WA0006.jpg",
+      image: "/mens-wallet/wallet-2/IMG-20260613-WA0006.jpg",
       href: "#/category/Men's Small Leather Goods",
       cta: "Shop Leather Goods"
     }
