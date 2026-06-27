@@ -1,114 +1,9 @@
 import React, { useState } from 'react';
-import { Trash2, ShoppingCart, CreditCard, ChevronRight, ChevronLeft, Check, Sparkles, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
+import { ShoppingBag, Check, Sparkles, ShieldCheck, Truck, Plus, Minus, Lock } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const COUNTRY_CODES = [
-  { code: '+1', flag: '🇺🇸', name: 'United States', iso: 'US' },
-  { code: '+1', flag: '🇨🇦', name: 'Canada', iso: 'CA' },
-  { code: '+44', flag: '🇬🇧', name: 'United Kingdom', iso: 'GB' },
-  { code: '+61', flag: '🇦🇺', name: 'Australia', iso: 'AU' },
-  { code: '+92', flag: '🇵🇰', name: 'Pakistan', iso: 'PK' },
-  { code: '+971', flag: '🇦🇪', name: 'United Arab Emirates', iso: 'AE' },
-  { code: '+966', flag: '🇸🇦', name: 'Saudi Arabia', iso: 'SA' },
-  { code: '+91', flag: '🇮🇳', name: 'India', iso: 'IN' },
-  { code: '+86', flag: '🇨🇳', name: 'China', iso: 'CN' },
-  { code: '+81', flag: '🇯🇵', name: 'Japan', iso: 'JP' },
-  { code: '+49', flag: '🇩🇪', name: 'Germany', iso: 'DE' },
-  { code: '+33', flag: '🇫🇷', name: 'France', iso: 'FR' },
-  { code: '+39', flag: '🇮🇹', name: 'Italy', iso: 'IT' },
-  { code: '+34', flag: '🇪🇸', name: 'Spain', iso: 'ES' },
-  { code: '+7', flag: '🇷🇺', name: 'Russia', iso: 'RU' },
-  { code: '+55', flag: '🇧🇷', name: 'Brazil', iso: 'BR' },
-  { code: '+52', flag: '🇲🇽', name: 'Mexico', iso: 'MX' },
-  { code: '+27', flag: '🇿🇦', name: 'South Africa', iso: 'ZA' },
-  { code: '+65', flag: '🇸🇬', name: 'Singapore', iso: 'SG' },
-  { code: '+64', flag: '🇳🇿', name: 'New Zealand', iso: 'NZ' },
-  { code: '+82', flag: '🇰🇷', name: 'South Korea', iso: 'KR' },
-  { code: '+31', flag: '🇳🇱', name: 'Netherlands', iso: 'NL' },
-  { code: '+41', flag: '🇨🇭', name: 'Switzerland', iso: 'CH' },
-  { code: '+46', flag: '🇸🇪', name: 'Sweden', iso: 'SE' },
-  { code: '+351', flag: '🇵🇹', name: 'Portugal', iso: 'PT' },
-  { code: '+32', flag: '🇧🇪', name: 'Belgium', iso: 'BE' },
-  { code: '+47', flag: '🇳🇴', name: 'Norway', iso: 'NO' },
-  { code: '+43', flag: '🇦🇹', name: 'Austria', iso: 'AT' },
-  { code: '+45', flag: '🇩🇰', name: 'Denmark', iso: 'DK' },
-  { code: '+353', flag: '🇮🇪', name: 'Ireland', iso: 'IE' },
-  { code: '+30', flag: '🇬🇷', name: 'Greece', iso: 'GR' },
-  { code: '+90', flag: '🇹🇷', name: 'Turkey', iso: 'TR' },
-  { code: '+60', flag: '🇲🇾', name: 'Malaysia', iso: 'MY' },
-  { code: '+66', flag: '🇹🇭', name: 'Thailand', iso: 'TH' },
-  { code: '+62', flag: '🇮🇩', name: 'Indonesia', iso: 'ID' },
-  { code: '+63', flag: '🇵🇭', name: 'Philippines', iso: 'PH' },
-  { code: '+84', flag: '🇻🇳', name: 'Vietnam', iso: 'VN' },
-  { code: '+20', flag: '🇪🇬', name: 'Egypt', iso: 'EG' },
-  { code: '+48', flag: '🇵🇱', name: 'Poland', iso: 'PL' },
-  { code: '+380', flag: '🇺🇦', name: 'Ukraine', iso: 'UA' },
-  { code: '+54', flag: '🇦🇷', name: 'Argentina', iso: 'AR' },
-  { code: '+56', flag: '🇨🇱', name: 'Chile', iso: 'CL' },
-  { code: '+57', flag: '🇨🇴', name: 'Colombia', iso: 'CO' },
-  { code: '+51', flag: '🇵🇪', name: 'Peru', iso: 'PE' },
-  { code: '+234', flag: '🇳🇬', name: 'Nigeria', iso: 'NG' },
-  { code: '+254', flag: '🇰🇪', name: 'Kenya', iso: 'KE' },
-  { code: '+216', flag: '🇹🇳', name: 'Tunisia', iso: 'TN' },
-  { code: '+212', flag: '🇲🇦', name: 'Morocco', iso: 'MA' },
-  { code: '+972', flag: '🇮🇱', name: 'Israel', iso: 'IL' },
-  { code: '+962', flag: '🇯🇴', name: 'Jordan', iso: 'JO' },
-  { code: '+965', flag: '🇰🇼', name: 'Kuwait', iso: 'KW' },
-  { code: '+968', flag: '🇴🇲', name: 'Oman', iso: 'OM' },
-  { code: '+973', flag: '🇧🇭', name: 'Bahrain', iso: 'BH' },
-  { code: '+974', flag: '🇶🇦', name: 'Qatar', iso: 'QA' },
-  { code: '+94', flag: '🇱🇰', name: 'Sri Lanka', iso: 'LK' },
-  { code: '+880', flag: '🇧🇩', name: 'Bangladesh', iso: 'BD' },
-  { code: '+977', flag: '🇳🇵', name: 'Nepal', iso: 'NP' },
-  { code: '+960', flag: '🇲🇻', name: 'Maldives', iso: 'MV' },
-  { code: '+358', flag: '🇫🇮', name: 'Finland', iso: 'FI' },
-  { code: '+40', flag: '🇷🇴', name: 'Romania', iso: 'RO' },
-  { code: '+36', flag: '🇭🇺', name: 'Hungary', iso: 'HU' },
-  { code: '+420', flag: '🇨🇿', name: 'Czech Republic', iso: 'CZ' },
-  { code: '+352', flag: '🇱🇺', name: 'Luxembourg', iso: 'LU' },
-  { code: '+354', flag: '🇮🇸', name: 'Iceland', iso: 'IS' },
-  { code: '+381', flag: '🇷🇸', name: 'Serbia', iso: 'RS' },
-  { code: '+385', flag: '🇭🇷', name: 'Croatia', iso: 'HR' },
-  { code: '+359', flag: '🇧🇬', name: 'Bulgaria', iso: 'BG' },
-  { code: '+356', flag: '🇲🇹', name: 'Malta', iso: 'MT' },
-  { code: '+357', flag: '🇨🇾', name: 'Cyprus', iso: 'CY' },
-  { code: '+994', flag: '🇦🇿', name: 'Azerbaijan', iso: 'AZ' },
-  { code: '+995', flag: '🇬🇪', name: 'Georgia', iso: 'GE' },
-  { code: '+374', flag: '🇦🇲', name: 'Armenia', iso: 'AM' },
-  { code: '+998', flag: '🇺🇿', name: 'Uzbekistan', iso: 'UZ' },
-  { code: '+7', flag: '🇰🇿', name: 'Kazakhstan', iso: 'KZ' },
-  { code: '+976', flag: '🇲🇳', name: 'Mongolia', iso: 'MN' },
-  { code: '+852', flag: '🇭🇰', name: 'Hong Kong', iso: 'HK' },
-  { code: '+886', flag: '🇹🇼', name: 'Taiwan', iso: 'TW' },
-  { code: '+853', flag: '🇲🇴', name: 'Macau', iso: 'MO' },
-  { code: '+855', flag: '🇰🇭', name: 'Cambodia', iso: 'KH' },
-  { code: '+856', flag: '🇱🇦', name: 'Laos', iso: 'LA' },
-  { code: '+95', flag: '🇲🇲', name: 'Myanmar', iso: 'MM' },
-  { code: '+673', flag: '🇧🇳', name: 'Brunei', iso: 'BN' },
-  { code: '+506', flag: '🇨🇷', name: 'Costa Rica', iso: 'CR' },
-  { code: '+507', flag: '🇵🇦', name: 'Panama', iso: 'PA' },
-  { code: '+502', flag: '🇬🇹', name: 'Guatemala', iso: 'GT' },
-  { code: '+503', flag: '🇸🇻', name: 'El Salvador', iso: 'SV' },
-  { code: '+504', flag: '🇭🇳', name: 'Honduras', iso: 'HN' },
-  { code: '+505', flag: '🇳🇮', name: 'Nicaragua', iso: 'NI' },
-  { code: '+593', flag: '🇪🇨', name: 'Ecuador', iso: 'EC' },
-  { code: '+591', flag: '🇧🇴', name: 'Bolivia', iso: 'BO' },
-  { code: '+598', flag: '🇺🇾', name: 'Uruguay', iso: 'UY' },
-  { code: '+595', flag: '🇵🇾', name: 'Paraguay', iso: 'PY' },
-  { code: '+1', flag: '🇯🇲', name: 'Jamaica', iso: 'JM' },
-  { code: '+1', flag: '🇧🇸', name: 'Bahamas', iso: 'BS' },
-  { code: '+509', flag: '🇭🇹', name: 'Haiti', iso: 'HT' },
-  { code: '+244', flag: '🇦🇴', name: 'Angola', iso: 'AO' },
-  { code: '+233', flag: '🇬🇭', name: 'Ghana', iso: 'GH' },
-  { code: '+225', flag: '🇨🇮', name: 'Ivory Coast', iso: 'CI' },
-  { code: '+221', flag: '🇸🇳', name: 'Senegal', iso: 'SN' },
-  { code: '+255', flag: '🇹🇿', name: 'Tanzania', iso: 'TZ' },
-  { code: '+256', flag: '🇺🇬', name: 'Uganda', iso: 'UG' },
-  { code: '+263', flag: '🇿🇼', name: 'Zimbabwe', iso: 'ZW' },
-  { code: '+260', flag: '🇿🇲', name: 'Zambia', iso: 'ZM' },
-  { code: '+218', flag: '🇱🇾', name: 'Libya', iso: 'LY' },
-  { code: '+213', flag: '🇩🇿', name: 'Algeria', iso: 'DZ' },
-  { code: '+961', flag: '🇱🇧', name: 'Lebanon', iso: 'LB' }
+  { code: '+1', flag: '🇺🇸', name: 'United States', iso: 'US' }
 ];
 
 export default function CartPage({ onRequireAuth }) {
@@ -153,7 +48,6 @@ export default function CartPage({ onRequireAuth }) {
   const handleCardChange = (e) => {
     const { name, value } = e.target;
     
-    // Auto-formatting card number with spaces every 4 digits
     if (name === 'cardNumber') {
       const v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
       const matches = v.match(/\d{4,16}/g);
@@ -170,7 +64,6 @@ export default function CartPage({ onRequireAuth }) {
         setCardInfo(prev => ({ ...prev, cardNumber: v }));
       }
     } 
-    // Auto-formatting expiry MM/YY
     else if (name === 'expiry') {
       const v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
       if (v.length >= 2) {
@@ -179,7 +72,6 @@ export default function CartPage({ onRequireAuth }) {
         setCardInfo(prev => ({ ...prev, expiry: v }));
       }
     }
-    // Limit CVV to 4 digits
     else if (name === 'cvv') {
       const v = value.replace(/\D/g, '').substring(0, 4);
       setCardInfo(prev => ({ ...prev, cvv: v }));
@@ -193,22 +85,18 @@ export default function CartPage({ onRequireAuth }) {
     }
   };
 
-  // Step 2 Validation (Shipping Info)
   const validateShipping = () => {
     const newErrors = {};
     if (!shipping.fullName.trim()) newErrors.fullName = 'Full Name is required';
     
-    // Validate based on selected country code
     const digitsOnly = shipping.phone.replace(/\D/g, '');
     if (!shipping.phone.trim()) {
       newErrors.phone = 'Phone number is required';
     } else if (shipping.countryCode === '+1') {
-      // US/Canada is 10 digits
       if (digitsOnly.length !== 10) {
         newErrors.phone = 'US Phone number must be exactly 10 digits';
       }
     } else {
-      // General international phone number length between 8 and 13 digits
       if (digitsOnly.length < 8 || digitsOnly.length > 13) {
         newErrors.phone = 'Phone number must be between 8 and 13 digits';
       }
@@ -220,7 +108,6 @@ export default function CartPage({ onRequireAuth }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Step 3 Validation (Payment Select)
   const validatePayment = () => {
     const newErrors = {};
     if (paymentMethod === 'card') {
@@ -241,7 +128,6 @@ export default function CartPage({ onRequireAuth }) {
       } else if (!/^(0[1-9]|1[0-2])\/([0-9]{2})$/.test(exp)) {
         newErrors.expiry = 'Use MM/YY format';
       } else {
-        // Expiry date future check
         const parts = exp.split('/');
         const month = parseInt(parts[0], 10);
         const year = parseInt('20' + parts[1], 10);
@@ -273,9 +159,11 @@ export default function CartPage({ onRequireAuth }) {
         return;
       }
       setStep(2);
+      window.scrollTo(0, 0);
     } else if (step === 2) {
       if (validateShipping()) {
         setStep(3);
+        window.scrollTo(0, 0);
       }
     }
   };
@@ -283,10 +171,10 @@ export default function CartPage({ onRequireAuth }) {
   const handlePrevStep = () => {
     if (step > 1) {
       setStep(step - 1);
+      window.scrollTo(0, 0);
     }
   };
 
-  // Form Submission
   const handleSubmitOrder = (e) => {
     if (e && e.preventDefault) e.preventDefault();
     if (!validatePayment()) return;
@@ -297,7 +185,6 @@ export default function CartPage({ onRequireAuth }) {
       const fullPhone = `${shipping.countryCode} ${shipping.phone}`;
       const orderShipping = { ...shipping, phone: fullPhone };
       
-      // Determine transaction ID or card last 4 digits to store
       let txId = '';
       if (paymentMethod === 'card') {
         const cleanNum = cardInfo.cardNumber.replace(/\s/g, '');
@@ -308,7 +195,6 @@ export default function CartPage({ onRequireAuth }) {
         txId = 'COD Pending';
       }
 
-      // Record order in local database context
       const recorded = recordOrder(
         orderShipping,
         { method: paymentMethod, transactionId: txId },
@@ -316,7 +202,6 @@ export default function CartPage({ onRequireAuth }) {
         cartSubtotal
       );
 
-      // Store local receipt for final success screen
       let payMethodLabel = 'Cash on Delivery (COD)';
       if (recorded.payment.method === 'card') {
         payMethodLabel = `Credit Card (${txId})`;
@@ -332,11 +217,9 @@ export default function CartPage({ onRequireAuth }) {
         total: recorded.total
       });
 
-      // Clear the cart globally
       clearCart();
-      
-      // Transition to final success step
       setStep(4);
+      window.scrollTo(0, 0);
     } catch (err) {
       console.error('Error executing checkout submission:', err);
     } finally {
@@ -344,501 +227,472 @@ export default function CartPage({ onRequireAuth }) {
     }
   };
 
-  return (
-    <main className="cart-page container" style={{ paddingTop: '130px', paddingBottom: '80px' }}>
-      {/* Checkout step indicator node */}
-      {step < 4 && cart.length > 0 && (
-        <div style={{ maxWidth: '800px', margin: '0 auto 3rem' }}>
-          <div className="checkout-steps">
-            <div className={`step-node ${step >= 1 ? 'completed' : ''} ${step === 1 ? 'active' : ''}`}>
-              {step > 1 ? <Check size={14} /> : '1'}
-              <span className="step-label">Bag</span>
-            </div>
-            <div className="step-line"></div>
-            <div className={`step-node ${step >= 2 ? 'completed' : ''} ${step === 2 ? 'active' : ''}`}>
-              {step > 2 ? <Check size={14} /> : '2'}
-              <span className="step-label">Shipping</span>
-            </div>
-            <div className="step-line"></div>
-            <div className={`step-node ${step >= 3 ? 'completed' : ''} ${step === 3 ? 'active' : ''}`}>
-              {step > 3 ? <Check size={14} /> : '3'}
-              <span className="step-label">Payment</span>
-            </div>
-          </div>
-        </div>
-      )}
+  // Helper styles mimicking the LV design
+  const inputStyle = { 
+    width: '100%', 
+    padding: '1rem', 
+    border: '1px solid #e5e5e5', 
+    borderRadius: 0, 
+    fontSize: '0.9rem', 
+    outline: 'none', 
+    backgroundColor: '#ffffff',
+    fontFamily: 'var(--font-sans)',
+    transition: 'border-color 0.2s'
+  };
 
-      {/* Main Checkout View Grid */}
-      <div className={step === 4 || cart.length === 0 ? "" : "checkout-main-grid"} style={{ maxWidth: '1000px', margin: '0 auto' }}>
-        {/* Left Hand: Interactive form, cart details or receipts */}
-        <div className="checkout-left-panel">
-          {/* STEP 1: CART REVIEW */}
-          {step === 1 && (
-            <>
-              {cart.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '4rem 0' }} className="glass-panel">
-                  <ShoppingCart size={48} style={{ color: 'hsl(var(--amber-gold))', marginBottom: '1.5rem' }} />
-                  <h2 style={{ fontFamily: 'var(--font-serif)', marginBottom: '1rem' }}>Your Bag is Empty</h2>
-                  <p style={{ maxWidth: '450px', margin: '0 auto 2rem' }}>
-                    Choose from our collection of hand-forged blades, technical jackets, and premium leather accessories to load your cabinet.
-                  </p>
-                  <button className="btn-primary" onClick={() => window.location.hash = '#/'}>
-                    Explore Masterpieces
-                  </button>
-                </div>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', marginBottom: '1rem' }}>Review Shopping Bag</h2>
-                  
-                  <div className="cart-items-collection" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                    {cart.map((item) => (
-                      <div 
-                        className="cart-page-item" 
-                        key={item.id}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '1.5rem',
-                          background: '#ffffff',
-                          padding: '1.25rem',
-                          borderRadius: '16px',
-                          border: '1px solid var(--border-dim)'
-                        }}
-                      >
+  const labelStyle = { 
+    fontSize: '0.8rem', 
+    fontWeight: 400, 
+    color: '#666666', 
+    marginBottom: '0.5rem', 
+    display: 'block',
+    fontFamily: 'var(--font-sans)'
+  };
+
+  return (
+    <div style={{ backgroundColor: '#f9f9f9', minHeight: '100vh' }}>
+      {/* Header Area */}
+      <div style={{ backgroundColor: '#ffffff', paddingTop: '120px', paddingBottom: '2rem', borderBottom: '1px solid #e5e5e5', display: 'flex', justifyContent: 'center' }}>
+        {step === 1 && <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 300, color: '#19110b', letterSpacing: '0.02em', margin: 0 }}>My Shopping Bag</h1>}
+        {step === 2 && <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 300, color: '#19110b', letterSpacing: '0.02em', margin: 0 }}>Shipping</h1>}
+        {step === 3 && <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 300, color: '#19110b', letterSpacing: '0.02em', margin: 0 }}>Payment</h1>}
+      </div>
+
+      <div className="container" style={{ padding: '3rem 2rem 5rem', maxWidth: '1280px', margin: '0 auto' }}>
+        
+        {cart.length === 0 && step === 1 ? (
+          <div style={{ textAlign: 'center', padding: '5rem 0', backgroundColor: '#ffffff', border: '1px solid #e5e5e5' }}>
+            <ShoppingBag size={48} style={{ color: '#000000', marginBottom: '1.5rem', opacity: 0.8 }} strokeWidth={1} />
+            <h2 style={{ fontFamily: 'var(--font-serif)', marginBottom: '1rem', fontWeight: 300, fontSize: '2rem' }}>Your Shopping Bag is Empty</h2>
+            <p style={{ maxWidth: '450px', margin: '0 auto 2.5rem', fontSize: '0.95rem', color: '#666666', lineHeight: 1.6, fontFamily: 'var(--font-sans)' }}>
+              Explore our latest collections and find your new favorites.
+            </p>
+            <button className="lv-btn-pill" style={{ maxWidth: '300px', display: 'inline-block', padding: '1rem 3rem' }} onClick={() => window.location.hash = '#/'}>
+              Continue Shopping
+            </button>
+          </div>
+        ) : (
+          <div className={step === 4 ? "" : "cart-grid-lv"} style={{ display: step === 4 ? 'block' : 'grid', gridTemplateColumns: step === 4 ? '1fr' : '1.8fr 1fr', gap: '3rem', alignItems: 'start' }}>
+            
+            {/* LEFT COLUMN - MAIN CONTENT */}
+            <div className="cart-main-col">
+              
+              {/* STEP 1: CART ITEMS */}
+              {step === 1 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+                  {cart.map((item) => (
+                    <div 
+                      key={item.id}
+                      style={{
+                        display: 'flex',
+                        padding: '2rem 0',
+                        borderBottom: '1px solid #e5e5e5',
+                        gap: '2rem',
+                        position: 'relative'
+                      }}
+                    >
+                      {/* Product Image */}
+                      <div style={{ width: '180px', height: '180px', backgroundColor: '#f6f5f3', flexShrink: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                         <img 
                           src={item.image} 
                           alt={item.title} 
-                          style={{ width: '80px', height: '80px', objectFit: 'contain', backgroundColor: '#ffffff', padding: '4px', borderRadius: '12px', border: '1px solid var(--border-dim)' }} 
+                          style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '10px' }} 
                         />
-                        <div style={{ flexGrow: 1 }}>
-                          <span className="product-category" style={{ fontSize: '0.7rem' }}>{item.category}</span>
-                          <h4 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.05rem', fontWeight: 700, margin: '0.15rem 0' }}>{item.title}</h4>
-                          <span style={{ fontSize: '0.9rem', color: 'hsl(var(--amber-gold))', fontWeight: 700 }}>${item.price} each</span>
+                      </div>
+                      
+                      {/* Product Details */}
+                      <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                          <div>
+                            <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#666666', marginBottom: '0.5rem', display: 'block' }}>{item.category}</span>
+                            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.25rem', fontWeight: 400, margin: '0 0 1rem', color: '#19110b', lineHeight: 1.3, maxWidth: '80%' }}>{item.title}</h3>
+                          </div>
+                          <span style={{ fontSize: '1.1rem', fontWeight: 400, color: '#19110b' }}>${item.price.toLocaleString()}</span>
                         </div>
                         
-                        {/* Quantity controls */}
-                        <div className="qty-control" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <button className="qty-btn" onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
-                          <span className="qty-num" style={{ minWidth: '24px', textAlign: 'center', fontWeight: 700 }}>{item.quantity}</span>
-                          <button className="qty-btn" onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+                        <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                          <button 
+                            onClick={() => removeItem(item.id)}
+                            style={{ 
+                              background: 'none', 
+                              border: 'none', 
+                              color: '#666666', 
+                              fontSize: '0.85rem', 
+                              cursor: 'pointer', 
+                              padding: 0,
+                              textDecoration: 'underline',
+                              textUnderlineOffset: '4px'
+                            }}
+                          >
+                            Remove
+                          </button>
+                          
+                          <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #e5e5e5', borderRadius: '4px' }}>
+                            <button 
+                              style={{ width: '36px', height: '36px', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#19110b' }} 
+                              onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            >
+                              <Minus size={14} />
+                            </button>
+                            <span style={{ minWidth: '36px', textAlign: 'center', fontSize: '0.9rem', fontWeight: 500, color: '#19110b' }}>{item.quantity}</span>
+                            <button 
+                              style={{ width: '36px', height: '36px', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#19110b' }} 
+                              onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            >
+                              <Plus size={14} />
+                            </button>
+                          </div>
                         </div>
+                      </div>
+                    </div>
+                  ))}
+                  
+                  {/* Complimentary Services Info */}
+                  <div style={{ padding: '2rem 0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '1.5rem', backgroundColor: '#ffffff', border: '1px solid #e5e5e5' }}>
+                      <Sparkles size={24} strokeWidth={1} />
+                      <div>
+                        <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 500 }}>Complimentary Gift Packaging</h4>
+                        <p style={{ margin: 0, fontSize: '0.85rem', color: '#666666' }}>Every order arrives in our signature premium packaging.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
 
-                        <span style={{ fontSize: '1.1rem', fontWeight: 800, minWidth: '70px', textAlign: 'right' }}>
-                          ${item.price * item.quantity}
-                        </span>
+              {/* STEP 2: SHIPPING DETAILS FORM */}
+              {step === 2 && (
+                <div style={{ backgroundColor: '#ffffff', padding: '3rem', border: '1px solid #e5e5e5' }}>
+                  <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.5rem', marginBottom: '2rem', fontWeight: 400 }}>Shipping Information</h2>
+                  
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1.5rem' }}>
+                    <div>
+                      <label style={labelStyle} htmlFor="fullName">Full Name</label>
+                      <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        value={shipping.fullName}
+                        onChange={handleShippingChange}
+                        style={{ ...inputStyle, borderColor: errors.fullName ? '#ff4444' : '#e5e5e5' }}
+                      />
+                      {errors.fullName && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.fullName}</span>}
+                    </div>
 
-                        <button 
-                          className="cart-item-remove" 
-                          onClick={() => removeItem(item.id)}
-                          style={{ background: 'none', border: 'none', color: '#ff4444', cursor: 'pointer', padding: '0.5rem' }}
+                    <div className="responsive-grid-uneven" style={{ gridTemplateColumns: '120px 1fr', gap: '1rem' }}>
+                      <div>
+                        <label style={labelStyle} htmlFor="countryCode">Code</label>
+                        <select
+                          name="countryCode"
+                          id="countryCode"
+                          value={shipping.countryCode}
+                          onChange={(e) => setShipping(prev => ({ ...prev, countryCode: e.target.value }))}
+                          style={inputStyle}
                         >
-                          <Trash2 size={18} />
-                        </button>
+                          {COUNTRY_CODES.map((c, index) => (
+                            <option key={`${c.code}-${index}`} value={c.code}>{c.iso} ({c.code})</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label style={labelStyle} htmlFor="phone">Phone Number</label>
+                        <input
+                          type="text"
+                          id="phone"
+                          name="phone"
+                          value={shipping.phone}
+                          onChange={handleShippingChange}
+                          style={{ ...inputStyle, borderColor: errors.phone ? '#ff4444' : '#e5e5e5' }}
+                        />
+                        {errors.phone && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.phone}</span>}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle} htmlFor="address">Address</label>
+                      <textarea
+                        id="address"
+                        name="address"
+                        rows={4}
+                        value={shipping.address}
+                        onChange={handleShippingChange}
+                        style={{ ...inputStyle, resize: 'vertical', borderColor: errors.address ? '#ff4444' : '#e5e5e5' }}
+                      />
+                      {errors.address && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.address}</span>}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 3: PAYMENT METHOD */}
+              {step === 3 && (
+                <div style={{ backgroundColor: '#ffffff', padding: '3rem', border: '1px solid #e5e5e5' }}>
+                  <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.5rem', marginBottom: '2rem', fontWeight: 400 }}>Payment Method</h2>
+                  
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '3rem' }}>
+                    {[
+                      { id: 'card', label: 'Credit Card', icon: '💳' },
+                      { id: 'paypal', label: 'PayPal', icon: '🅿️' },
+                      { id: 'cod', label: 'Cash on Delivery', icon: '💵' }
+                    ].map(method => (
+                      <div 
+                        key={method.id}
+                        onClick={() => { setPaymentMethod(method.id); setErrors({}); }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '1rem',
+                          padding: '1.5rem',
+                          border: `1px solid ${paymentMethod === method.id ? '#19110b' : '#e5e5e5'}`,
+                          backgroundColor: paymentMethod === method.id ? '#fbfbfb' : '#ffffff',
+                          cursor: 'pointer',
+                          transition: 'all 0.2s'
+                        }}
+                      >
+                        <div style={{
+                          width: '20px',
+                          height: '20px',
+                          borderRadius: '50%',
+                          border: '1px solid #19110b',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}>
+                          {paymentMethod === method.id && <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#19110b' }}></div>}
+                        </div>
+                        <span style={{ fontSize: '1.5rem' }}>{method.icon}</span>
+                        <span style={{ fontSize: '1rem', fontWeight: 400, color: '#19110b' }}>{method.label}</span>
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
-            </>
-          )}
 
-          {/* STEP 2: SHIPPING DETAILS FORM */}
-          {step === 2 && (
-            <div className="glass-panel" style={{ padding: '2.5rem', borderRadius: '20px' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', marginBottom: '1.5rem' }}>Shipping Credentials</h2>
-              
-              <div className="form-group">
-                <label className="form-label" htmlFor="fullName">Full Recipient Name</label>
-                <input
-                  type="text"
-                  id="fullName"
-                  name="fullName"
-                  className="form-input"
-                  placeholder="e.g. Alexander Vance"
-                  value={shipping.fullName}
-                  onChange={handleShippingChange}
-                  required
-                />
-                {errors.fullName && <span className="form-error">{errors.fullName}</span>}
-              </div>
+                  {paymentMethod === 'card' && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                      <div>
+                        <label style={labelStyle} htmlFor="cardholderName">Name on Card</label>
+                        <input
+                          type="text"
+                          id="cardholderName"
+                          name="cardholderName"
+                          value={cardInfo.cardholderName}
+                          onChange={handleCardChange}
+                          style={{ ...inputStyle, borderColor: errors.cardholderName ? '#ff4444' : '#e5e5e5' }}
+                        />
+                        {errors.cardholderName && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.cardholderName}</span>}
+                      </div>
+                      
+                      <div>
+                        <label style={labelStyle} htmlFor="cardNumber">Card Number</label>
+                        <div style={{ position: 'relative' }}>
+                          <input
+                            type="text"
+                            id="cardNumber"
+                            name="cardNumber"
+                            value={cardInfo.cardNumber}
+                            onChange={handleCardChange}
+                            placeholder="0000 0000 0000 0000"
+                            style={{ ...inputStyle, borderColor: errors.cardNumber ? '#ff4444' : '#e5e5e5' }}
+                          />
+                          <Lock size={16} style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#999999' }} />
+                        </div>
+                        {errors.cardNumber && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.cardNumber}</span>}
+                      </div>
 
-              <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-                <label className="form-label" htmlFor="phone">Phone Contact</label>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <select
-                    name="countryCode"
-                    id="countryCode"
-                    className="form-input"
-                    style={{ width: '110px', cursor: 'pointer', paddingRight: '5px' }}
-                    value={shipping.countryCode}
-                    onChange={(e) => setShipping(prev => ({ ...prev, countryCode: e.target.value }))}
-                  >
-                    {COUNTRY_CODES.map((c, index) => (
-                      <option key={`${c.code}-${c.name}-${index}`} value={c.code}>
-                        {c.iso} ({c.code}) - {c.name}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    id="phone"
-                    name="phone"
-                    className="form-input"
-                    style={{ flexGrow: 1 }}
-                    placeholder={shipping.countryCode === '+1' ? 'e.g. 2025550143' : 'Enter number'}
-                    value={shipping.phone}
-                    onChange={handleShippingChange}
-                    required
-                  />
-                </div>
-                {errors.phone && <span className="form-error">{errors.phone}</span>}
-              </div>
-
-              <div className="form-group" style={{ marginTop: '1.25rem', marginBottom: 0 }}>
-                <label className="form-label" htmlFor="address">Complete Physical Address</label>
-                <textarea
-                  id="address"
-                  name="address"
-                  className="form-input"
-                  style={{
-                    minHeight: '120px',
-                    maxHeight: '200px',
-                    resize: 'vertical',
-                    fontFamily: 'inherit',
-                    lineHeight: '1.5',
-                    padding: '0.9rem 1rem',
-                    borderRadius: '10px',
-                    background: '#ffffff',
-                    border: '1px solid var(--border-dim)'
-                  }}
-                  placeholder="Street Address, Suite/Apt, City, State, ZIP Code"
-                  rows={3}
-                  value={shipping.address}
-                  onChange={handleShippingChange}
-                  required
-                />
-                {errors.address && <span className="form-error">{errors.address}</span>}
-              </div>
-            </div>
-          )}
-
-          {/* STEP 3: SECURE PAYMENT OPTIONS */}
-          {step === 3 && (
-            <div className="glass-panel" style={{ padding: '2.5rem', borderRadius: '20px' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', marginBottom: '1.5rem' }}>Securing Transaction</h2>
-              
-              <div className="payment-options-grid" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
-                {/* Credit/Debit Card */}
-                <div 
-                  className={`payment-card ${paymentMethod === 'card' ? 'selected' : ''}`}
-                  onClick={() => { setPaymentMethod('card'); setErrors({}); }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1.25rem',
-                    padding: '1.25rem',
-                    border: '1px solid var(--border-dim)',
-                    borderRadius: '12px',
-                    cursor: 'pointer',
-                    transition: 'var(--transition-fast)'
-                  }}
-                >
-                  <div className="payment-radio"></div>
-                  <div>
-                    <span style={{ display: 'block', fontWeight: 700 }}>Credit / Debit Card</span>
-                    <span style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>Secure billing with Visa, Mastercard, AMEX, or Discover.</span>
-                  </div>
-                </div>
-
-                {/* PayPal Express */}
-                <div 
-                  className={`payment-card ${paymentMethod === 'paypal' ? 'selected' : ''}`}
-                  onClick={() => { setPaymentMethod('paypal'); setErrors({}); }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1.25rem',
-                    padding: '1.25rem',
-                    border: '1px solid var(--border-dim)',
-                    borderRadius: '12px',
-                    cursor: 'pointer',
-                    transition: 'var(--transition-fast)'
-                  }}
-                >
-                  <div className="payment-radio"></div>
-                  <div>
-                    <span style={{ display: 'block', fontWeight: 700 }}>PayPal Express Curation</span>
-                    <span style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>Instant checkout with your PayPal digital wallet.</span>
-                  </div>
-                </div>
-
-                {/* Cash on Delivery (COD) */}
-                <div 
-                  className={`payment-card ${paymentMethod === 'cod' ? 'selected' : ''}`}
-                  onClick={() => { setPaymentMethod('cod'); setErrors({}); }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1.25rem',
-                    padding: '1.25rem',
-                    border: '1px solid var(--border-dim)',
-                    borderRadius: '12px',
-                    cursor: 'pointer',
-                    transition: 'var(--transition-fast)'
-                  }}
-                >
-                  <div className="payment-radio"></div>
-                  <div>
-                    <span style={{ display: 'block', fontWeight: 700 }}>Cash on Delivery (COD)</span>
-                    <span style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>Pay with physical cash to the transit courier agent.</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Credit Card Form fields */}
-              {paymentMethod === 'card' && (
-                <div className="credit-card-block" style={{ padding: '1.75rem', background: '#faf9f6', borderRadius: '16px', border: '1px solid var(--border-glass)', marginBottom: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, borderBottom: '1px solid var(--border-dim)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>Secure Card Curation</h3>
+                      <div className="responsive-grid-2" style={{ gap: '1.5rem' }}>
+                        <div>
+                          <label style={labelStyle} htmlFor="expiry">Expiry Date</label>
+                          <input
+                            type="text"
+                            id="expiry"
+                            name="expiry"
+                            placeholder="MM/YY"
+                            value={cardInfo.expiry}
+                            onChange={handleCardChange}
+                            style={{ ...inputStyle, borderColor: errors.expiry ? '#ff4444' : '#e5e5e5' }}
+                          />
+                          {errors.expiry && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.expiry}</span>}
+                        </div>
+                        <div>
+                          <label style={labelStyle} htmlFor="cvv">Security Code (CVV)</label>
+                          <input
+                            type="password"
+                            id="cvv"
+                            name="cvv"
+                            placeholder="123"
+                            value={cardInfo.cvv}
+                            onChange={handleCardChange}
+                            style={{ ...inputStyle, borderColor: errors.cvv ? '#ff4444' : '#e5e5e5' }}
+                          />
+                          {errors.cvv && <span style={{ color: '#ff4444', fontSize: '0.75rem', marginTop: '0.5rem', display: 'block' }}>{errors.cvv}</span>}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   
-                  <div className="form-group" style={{ marginBottom: '0.5rem' }}>
-                    <label className="form-label" htmlFor="cardholderName">Cardholder Name</label>
-                    <input
-                      type="text"
-                      id="cardholderName"
-                      name="cardholderName"
-                      className="form-input"
-                      placeholder="e.g. Alexander Vance"
-                      value={cardInfo.cardholderName}
-                      onChange={handleCardChange}
-                      required
-                    />
-                    {errors.cardholderName && <span className="form-error">{errors.cardholderName}</span>}
-                  </div>
-
-                  <div className="form-group" style={{ marginBottom: '0.5rem' }}>
-                    <label className="form-label" htmlFor="cardNumber">Card Number</label>
-                    <input
-                      type="text"
-                      id="cardNumber"
-                      name="cardNumber"
-                      className="form-input"
-                      placeholder="4111 2222 3333 4444"
-                      value={cardInfo.cardNumber}
-                      onChange={handleCardChange}
-                      required
-                    />
-                    {errors.cardNumber && <span className="form-error">{errors.cardNumber}</span>}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '1rem' }}>
-                    <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
-                      <label className="form-label" htmlFor="expiry">Expiry (MM/YY)</label>
-                      <input
-                        type="text"
-                        id="expiry"
-                        name="expiry"
-                        className="form-input"
-                        placeholder="12/28"
-                        maxLength="5"
-                        value={cardInfo.expiry}
-                        onChange={handleCardChange}
-                        required
-                      />
-                      {errors.expiry && <span className="form-error">{errors.expiry}</span>}
+                  {paymentMethod === 'paypal' && (
+                    <div style={{ padding: '2rem', backgroundColor: '#f9f9f9', textAlign: 'center', border: '1px solid #e5e5e5' }}>
+                      <p style={{ margin: 0, color: '#666666', fontSize: '0.9rem' }}>You will be redirected to PayPal to complete your purchase securely.</p>
                     </div>
+                  )}
+                  
+                  {paymentMethod === 'cod' && (
+                    <div style={{ padding: '2rem', backgroundColor: '#f9f9f9', textAlign: 'center', border: '1px solid #e5e5e5' }}>
+                      <p style={{ margin: 0, color: '#666666', fontSize: '0.9rem' }}>Payment will be collected upon delivery of your order.</p>
+                    </div>
+                  )}
+                </div>
+              )}
 
-                    <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
-                      <label className="form-label" htmlFor="cvv">CVV</label>
-                      <input
-                        type="password"
-                        id="cvv"
-                        name="cvv"
-                        className="form-input"
-                        placeholder="•••"
-                        maxLength="4"
-                        value={cardInfo.cvv}
-                        onChange={handleCardChange}
-                        required
-                      />
-                      {errors.cvv && <span className="form-error">{errors.cvv}</span>}
+              {/* STEP 4: SUCCESS RECEIPT */}
+              {step === 4 && orderReceipt && (
+                <div style={{ padding: '4rem 2rem', backgroundColor: '#ffffff', textAlign: 'center', border: '1px solid #e5e5e5', maxWidth: '800px', margin: '0 auto' }}>
+                  <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#f9f9f9', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 2rem' }}>
+                    <Check size={40} style={{ color: '#19110b' }} strokeWidth={1.5} />
+                  </div>
+                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', marginBottom: '1.5rem', fontWeight: 300 }}>Order Confirmed</h2>
+                  <p style={{ color: '#666666', fontSize: '1rem', marginBottom: '3rem' }}>
+                    Thank you, {orderReceipt.customerName}. Your order #{orderReceipt.orderId} has been successfully placed.
+                  </p>
+                  
+                  <div style={{ textAlign: 'left', backgroundColor: '#f9f9f9', padding: '2rem', border: '1px solid #e5e5e5', marginBottom: '3rem' }}>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1.5rem', fontWeight: 500 }}>Order Details</h3>
+                    <div style={{ display: 'grid', gap: '1rem', fontSize: '0.9rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span style={{ color: '#666666' }}>Order Total</span>
+                        <span style={{ fontWeight: 500 }}>${orderReceipt.total.toLocaleString()}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span style={{ color: '#666666' }}>Payment Method</span>
+                        <span>{orderReceipt.method}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span style={{ color: '#666666' }}>Delivery To</span>
+                        <span>{orderReceipt.customerName}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
-
-              {/* PayPal details block */}
-              {paymentMethod === 'paypal' && (
-                <div className="paypal-block" style={{ padding: '1.75rem', background: '#faf9f6', borderRadius: '16px', border: '1px solid var(--border-glass)', marginBottom: '1.5rem', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>💳</div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem' }}>PayPal Secure Gateway</h3>
-                  <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-muted))' }}>
-                    You will be redirected securely to the PayPal portal to complete your transaction in one click after placing the order.
-                  </p>
-                </div>
-              )}
-
-              {/* COD Details block */}
-              {paymentMethod === 'cod' && (
-                <div className="cod-block" style={{ padding: '1.75rem', background: '#faf9f6', borderRadius: '16px', border: '1px solid var(--border-glass)', marginBottom: '1.5rem', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🚚</div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem' }}>Cash on Delivery (COD)</h3>
-                  <p style={{ fontSize: '0.85rem', color: 'hsl(var(--text-muted))' }}>
-                    Please ensure physical cash is ready when the luxury courier agent delivers your shipment package.
-                  </p>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
+                    <button style={{ padding: '1rem 3rem', backgroundColor: '#ffffff', color: '#19110b', border: '1px solid #19110b', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: '0.9rem' }} onClick={() => window.location.hash = '#/'}>
+                      Continue Shopping
+                    </button>
+                    <button style={{ padding: '1rem 3rem', backgroundColor: '#19110b', color: '#ffffff', border: '1px solid #19110b', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: '0.9rem' }} onClick={() => window.location.hash = '#/profile'}>
+                      View My Orders
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
-          )}
 
-          {/* STEP 4: ORDER SUCCESS RECEIPT */}
-          {step === 4 && orderReceipt && (
-            <div className="order-success-container glass-panel" style={{ padding: '3.5rem', borderRadius: '24px', textAlign: 'center' }}>
-              <div 
-                className="success-icon-wrap" 
-                style={{ 
-                  width: '64px', 
-                  height: '64px', 
-                  borderRadius: '50%', 
-                  background: 'rgba(185, 134, 32, 0.1)', 
-                  border: '1px solid var(--border-glass)',
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center', 
-                  margin: '0 auto 1.5rem',
-                  color: 'hsl(var(--amber-gold))'
-                }}
-              >
-                <Sparkles size={32} />
-              </div>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.25rem', marginBottom: '1rem' }}>Order Secured</h2>
-              <p style={{ maxWidth: '500px', margin: '0 auto 2.5rem', color: 'hsl(var(--text-muted))' }}>
-                Thank you for choosing Goldstags, {orderReceipt.customerName}. Your order has been registered for curation.
-              </p>
+            {/* RIGHT COLUMN - ORDER SUMMARY (Sticky) */}
+            {step < 4 && (
+              <div style={{ position: 'sticky', top: '120px' }}>
+                <div style={{ backgroundColor: '#ffffff', padding: '2.5rem', border: '1px solid #e5e5e5' }}>
+                  <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.25rem', margin: '0 0 2rem', fontWeight: 400 }}>Order Summary</h3>
+                  
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem', paddingBottom: '2rem', borderBottom: '1px solid #e5e5e5' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem' }}>
+                      <span style={{ color: '#666666' }}>Subtotal</span>
+                      <span>${cartSubtotal.toLocaleString()}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem' }}>
+                      <span style={{ color: '#666666' }}>Delivery</span>
+                      <span>Complimentary</span>
+                    </div>
+                  </div>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.25rem', fontWeight: 400, marginBottom: '2.5rem' }}>
+                    <span>Total</span>
+                    <span>${cartSubtotal.toLocaleString()}</span>
+                  </div>
 
-              {/* Invoice receipt */}
-              <div 
-                className="order-receipt-card"
-                style={{
-                  maxWidth: '500px',
-                  margin: '0 auto 2.5rem',
-                  border: '1px solid var(--border-glass)',
-                  borderRadius: '16px',
-                  padding: '2rem',
-                  background: 'hsl(var(--text-silk))',
-                  color: '#ffffff',
-                  textAlign: 'left'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <span style={{ opacity: 0.7 }}>Order ID</span>
-                  <span style={{ fontWeight: 800, color: 'hsl(var(--amber-gold))' }}>{orderReceipt.orderId}</span>
+                  {step === 1 && (
+                    <button 
+                      onClick={handleNextStep}
+                      style={{ 
+                        width: '100%', 
+                        padding: '1.2rem', 
+                        backgroundColor: '#19110b', 
+                        color: '#ffffff', 
+                        border: 'none', 
+                        fontSize: '0.95rem', 
+                        fontWeight: 400, 
+                        cursor: 'pointer',
+                        fontFamily: 'var(--font-sans)',
+                        letterSpacing: '0.05em',
+                        transition: 'opacity 0.2s'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.opacity = '0.8'}
+                      onMouseOut={(e) => e.currentTarget.style.opacity = '1'}
+                    >
+                      Proceed to Checkout
+                    </button>
+                  )}
+                  
+                  {step === 2 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                      <button 
+                        onClick={handleNextStep}
+                        style={{ width: '100%', padding: '1.2rem', backgroundColor: '#19110b', color: '#ffffff', border: 'none', fontSize: '0.95rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.05em' }}
+                      >
+                        Continue to Payment
+                      </button>
+                      <button 
+                        onClick={handlePrevStep}
+                        style={{ width: '100%', padding: '1.2rem', backgroundColor: 'transparent', color: '#19110b', border: '1px solid #e5e5e5', fontSize: '0.95rem', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}
+                      >
+                        Back to Bag
+                      </button>
+                    </div>
+                  )}
+
+                  {step === 3 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                      <button 
+                        onClick={handleSubmitOrder}
+                        disabled={isSubmitting}
+                        style={{ width: '100%', padding: '1.2rem', backgroundColor: '#19110b', color: '#ffffff', border: 'none', fontSize: '0.95rem', cursor: isSubmitting ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.05em', opacity: isSubmitting ? 0.7 : 1 }}
+                      >
+                        {isSubmitting ? 'Processing...' : 'Place Order'}
+                      </button>
+                      <button 
+                        onClick={handlePrevStep}
+                        style={{ width: '100%', padding: '1.2rem', backgroundColor: 'transparent', color: '#19110b', border: '1px solid #e5e5e5', fontSize: '0.95rem', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}
+                      >
+                        Back to Shipping
+                      </button>
+                    </div>
+                  )}
+                  
+                  {/* Additional LV style contact footer */}
+                  <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e5e5e5', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#666666', lineHeight: 1.5 }}>
+                      <strong style={{ color: '#19110b', display: 'block', marginBottom: '0.5rem' }}>Client Services</strong>
+                      Our Client Advisors are available to assist you by phone at +1.307.GOLDSTAG.
+                    </p>
+                    <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', color: '#666666' }}>
+                      <ShieldCheck size={20} strokeWidth={1.5} />
+                      <Truck size={20} strokeWidth={1.5} />
+                    </div>
+                  </div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <span style={{ opacity: 0.7 }}>Recipient Name</span>
-                  <span>{orderReceipt.customerName}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <span style={{ opacity: 0.7 }}>Mobile Number</span>
-                  <span>{orderReceipt.phone}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                  <span style={{ opacity: 0.7 }}>Payment Channel</span>
-                  <span>{orderReceipt.method}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: '1rem' }}>
-                  <span style={{ fontWeight: 700 }}>Grand Total</span>
-                  <span style={{ fontWeight: 900, color: 'hsl(var(--amber-gold))', fontSize: '1.35rem' }}>${orderReceipt.total}</span>
-                </div>
               </div>
-
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem' }}>
-                <button className="btn-primary" onClick={() => window.location.hash = '#/'}>
-                  Continue Shopping
-                </button>
-                <button className="btn-secondary" onClick={() => window.location.hash = '#/profile'}>
-                  View Cabinet Orders
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Right Hand: Summary of costs and wizard flow buttons */}
-        {step < 4 && cart.length > 0 && (
-          <aside 
-            className="checkout-summary-panel glass-panel"
-            style={{
-              padding: '2rem',
-              borderRadius: '20px',
-              border: '1px solid var(--border-glass)',
-              boxShadow: 'var(--shadow-heavy)',
-              position: 'sticky',
-              top: '100px'
-            }}
-          >
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', marginBottom: '1.5rem' }}>Order Details</h3>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'hsl(var(--text-muted))' }}>Items Subtotal</span>
-                <span>${cartSubtotal}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'hsl(var(--text-muted))' }}>Luxury Shipping</span>
-                <span style={{ color: 'hsl(var(--amber-gold))', fontWeight: 700 }}>Complimentary</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--border-dim)', paddingTop: '0.75rem', marginTop: '0.5rem' }}>
-                <strong style={{ fontSize: '1.05rem' }}>Grand Total (USD)</strong>
-                <strong style={{ fontSize: '1.15rem', color: 'hsl(var(--amber-gold))' }}>${cartSubtotal}</strong>
-              </div>
-            </div>
-
-            {/* Action buttons based on steps */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {step < 3 ? (
-                <button className="btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={handleNextStep}>
-                  Proceed to Checkout
-                  <ChevronRight size={16} />
-                </button>
-              ) : (
-                <button 
-                  className="btn-primary" 
-                  style={{ width: '100%', justifyContent: 'center' }} 
-                  onClick={handleSubmitOrder}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Securing Curation...' : 'Place Secure Order'}
-                  <CreditCard size={16} />
-                </button>
-              )}
-
-              {step > 1 && (
-                <button 
-                  className="btn-secondary" 
-                  style={{ width: '100%', justifyContent: 'center' }} 
-                  onClick={handlePrevStep}
-                >
-                  <ChevronLeft size={16} style={{ marginRight: '4px' }} />
-                  Back
-                </button>
-              )}
-            </div>
-
-            {/* Micro badges below form */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '2rem', borderTop: '1px solid var(--border-dim)', paddingTop: '1.5rem' }}>
-              <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
-                <ShieldCheck size={18} style={{ color: 'hsl(var(--amber-gold))' }} />
-                <span>256-Bit SSL Encrypted Checkout</span>
-              </div>
-              <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
-                <Truck size={18} style={{ color: 'hsl(var(--amber-gold))' }} />
-                <span>Insured Luxury Courier Transit</span>
-              </div>
-            </div>
-          </aside>
+            )}
+          </div>
         )}
       </div>
-    </main>
+
+      <style>{`
+        /* Minimalist Cart Layout Styles */
+        @media (max-width: 900px) {
+          .cart-grid-lv {
+            grid-template-columns: 1fr !important;
+          }
+          .cart-grid-lv > div:last-child {
+            position: static !important;
+          }
+        }
+      `}</style>
+    </div>
   );
 }

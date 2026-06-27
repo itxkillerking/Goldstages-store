@@ -130,6 +130,19 @@ export const CartProvider = ({ children }) => {
     setUsers(updatedUsers);
   };
 
+  const updateUserProfile = (updatedData) => {
+    if (!currentUser) return;
+    const userIndex = users.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+    if (userIndex === -1) return;
+    
+    const updatedUsers = [...users];
+    const updatedUser = { ...updatedUsers[userIndex], ...updatedData };
+    updatedUsers[userIndex] = updatedUser;
+    
+    setUsers(updatedUsers);
+    setCurrentUser(updatedUser);
+  };
+
   // Order Operations
   const recordOrder = (shippingInfo, paymentInfo, cartItems, subtotal) => {
     const newOrder = {
@@ -178,6 +191,7 @@ export const CartProvider = ({ children }) => {
       registerUser,
       logoutUser,
       resetPassword,
+      updateUserProfile,
       recordOrder,
       getUserOrders
     }}>

@@ -1,27 +1,38 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, ShieldCheck, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, Search, Heart, User, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
-export default function Header({ currentRoute, activeCategory, setActiveCategory, onOpenAuth }) {
+export default function Header({ 
+  currentRoute, 
+  activeCategory, 
+  setActiveCategory, 
+  onOpenAuth, 
+  onOpenMenu, 
+  onCloseMenu,
+  isMenuOpen,
+  onOpenSearch, 
+  onOpenWishlist,
+  onOpenContact,
+  wishlistCount 
+}) {
   const { cartTotalItems, currentUser } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [badgeClass, setBadgeClass] = useState('');
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
-  // Handle header shrink on scroll
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Trigger jiggle animation on cart items count change
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   useEffect(() => {
     if (cartTotalItems > 0) {
       setBadgeClass('cart-jiggle');
@@ -30,122 +41,108 @@ export default function Header({ currentRoute, activeCategory, setActiveCategory
     }
   }, [cartTotalItems]);
 
-  const navLinks = [
-    { label: "Home", href: "#/" },
-    { label: "Categories", href: "#/categories" },
-    { label: "Knives", href: "#/category/Knives" },
-    { label: "Jackets", href: "#/category/Jackets" },
-    { label: "Men's Small Leather Goods", href: "#/category/Men's Small Leather Goods" },
-    { label: "About Us", href: "#/about" }
-  ];
-
-  const handleLinkClick = (link) => {
-    setIsMobileMenuOpen(false); // Auto close mobile dropdown
-    window.location.hash = link.href;
-    // Scroll to top on navigation to ensure clean page entry
-    window.scrollTo({ top: 0, behavior: 'instant' });
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    setActiveCategory('All');
+    window.location.hash = '#/';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isLinkActive = (link) => {
-    const hash = currentRoute || '#/';
-    if (link.href === '#/') {
-      return hash === '#/' || hash.startsWith('#/category/') && activeCategory === 'All';
+  const handleMenuClick = () => {
+    if (isMobile && isMenuOpen) {
+      onCloseMenu();
+    } else {
+      onOpenMenu();
     }
-    return hash === link.href;
   };
+
+  // Transparent only on homepage when at top
+  const isTransparentPage = currentRoute === '#/' && activeCategory === 'All';
+  const isTransparent = isTransparentPage && !scrolled && !isHovered;
+
+  // On mobile: show X when menu is open, Menu icon otherwise
+  const MenuIcon = isMobile && isMenuOpen ? X : Menu;
 
   return (
-    <header className={`site-header ${scrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'mobile-menu-active' : ''}`}>
-      <div className="container header-container" id="home">
-        {/* Left: Logo */}
-        <a 
-          href="#/" 
-          className="logo-link" 
-          onClick={(e) => { 
-            e.preventDefault(); 
-            window.location.hash = '#/';
-            setIsMobileMenuOpen(false); 
-          }}
-        >
-          <ShieldCheck className="logo-icon" size={24} />
-          <span className="logo-text">GOLDSTAGS</span>
-        </a>
+    <header
+      className={`site-header ${scrolled ? 'scrolled' : ''} ${isTransparent ? 'transparent' : ''}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div className="header-container">
 
-        {/* Center: Navigation Links (Desktop Only to prevent mobile overlap) */}
-        <nav className="nav-filters desktop-only">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              className={`nav-btn ${isLinkActive(link) ? 'active' : ''}`}
-              onClick={() => handleLinkClick(link)}
-            >
-              {link.label}
-            </button>
-          ))}
-        </nav>
+        {/* ── LEFT: Menu + Search ── */}
+        <div className="nav-left">
+          <button
+            className="nav-icon-btn"
+            onClick={handleMenuClick}
+            aria-label={isMobile && isMenuOpen ? 'Close menu' : 'Open menu'}
+            style={{ transition: 'transform 0.3s ease' }}
+          >
+            <MenuIcon size={20} />
+          </button>
+          <button className="nav-icon-btn" onClick={onOpenSearch} aria-label="Search">
+            <Search size={20} />
+          </button>
+          {/* Desktop-only: Contact Us text */}
+          <button
+            className="nav-icon-btn nav-text-btn desktop-only"
+            onClick={onOpenContact}
+            aria-label="Contact Us"
+          >
+            Contact Us
+          </button>
+        </div>
 
-        {/* Right: User Cabinet & Cart Trigger Group */}
-        <div className="header-actions-group">
+        {/* ── CENTER: Logo ── */}
+        <div className="nav-center">
+          <a href="#/" onClick={handleLogoClick} className="nav-logo-link">
+            <span className="nav-logo-text">GOLDSTAGS</span>
+          </a>
+        </div>
+
+        {/* ── RIGHT: Wishlist (desktop) + Profile + Cart ── */}
+        <div className="nav-right">
+          {/* Wishlist – desktop only */}
+          <a
+            href="#/mylv/wishlist"
+            className="nav-icon-btn desktop-only"
+            aria-label="Wishlist"
+            style={{ position: 'relative', display: 'flex', alignItems: 'center', color: 'inherit', textDecoration: 'none' }}
+          >
+            <Heart size={20} />
+            {wishlistCount > 0 && (
+              <span className="nav-badge">{wishlistCount}</span>
+            )}
+          </a>
+
+          {/* Profile */}
           {currentUser ? (
-            <button 
-              id="profile-trigger-btn"
-              className="profile-trigger-btn" 
-              onClick={() => { window.location.hash = '#/profile'; setIsMobileMenuOpen(false); }}
-              aria-label="Open Profile Cabinet"
-            >
-              <ShieldCheck size={18} className="logo-icon animate-pulse" style={{ color: 'hsl(var(--amber-gold))' }} />
-              <span className="profile-btn-text">Cabinet</span>
-            </button>
+            <a href="#/profile" className="nav-icon-btn" aria-label="My Account">
+              <User size={20} />
+            </a>
           ) : (
-            <button 
-              id="login-trigger-btn"
-              className="profile-trigger-btn login-btn" 
-              onClick={() => { onOpenAuth(); setIsMobileMenuOpen(false); }}
-              aria-label="Sign In"
-            >
-              <ShieldCheck size={18} />
-              <span className="profile-btn-text">Sign In</span>
+            <button className="nav-icon-btn" onClick={onOpenAuth} aria-label="Sign In">
+              <User size={20} />
             </button>
           )}
 
-          <button 
+          {/* Cart */}
+          <button
             id="cart-trigger-btn"
-            className={`cart-trigger ${badgeClass}`} 
-            onClick={() => { window.location.hash = '#/cart'; setIsMobileMenuOpen(false); }}
-            aria-label="Open Shopping Cart"
+            className={`nav-icon-btn nav-cart-btn ${badgeClass}`}
+            onClick={() => { window.location.hash = '#/cart'; }}
+            aria-label="Shopping cart"
+            style={{ position: 'relative' }}
           >
-            <ShoppingBag className="cart-icon" />
+            <ShoppingBag size={20} />
             {cartTotalItems > 0 && (
-              <span className="cart-badge">{cartTotalItems}</span>
+              <span className="nav-badge">{cartTotalItems}</span>
             )}
           </button>
-
-          {/* Mobile hamburger toggle icon button */}
-          <button
-            className="mobile-menu-toggle"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
-      </div>
 
-      {/* Mobile Navigation Dropdown Overlay Card */}
-      {isMobileMenuOpen && (
-        <nav className="mobile-nav-panel">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              className={`mobile-nav-btn ${isLinkActive(link) ? 'active' : ''}`}
-              onClick={() => handleLinkClick(link)}
-            >
-              <span>{link.label}</span>
-              <span style={{ fontSize: '0.8rem', opacity: 0.5 }}>→</span>
-            </button>
-          ))}
-        </nav>
-      )}
+      </div>
     </header>
   );
 }

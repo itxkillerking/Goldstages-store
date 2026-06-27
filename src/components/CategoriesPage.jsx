@@ -1,5 +1,4 @@
 import React from 'react';
-import { ChevronRight, Shield } from 'lucide-react';
 
 export default function CategoriesPage() {
   const categoriesList = [
@@ -26,6 +25,14 @@ export default function CategoriesPage() {
       description: "Browse premium wallets, passport sleeves, and travel credentials handcrafted from vegetable-tanned full-grain leather featuring double saddle-stitching.",
       image: "/mens-wallet/IMG-20260613-WA0006.jpg",
       href: "#/category/Men's Small Leather Goods"
+    },
+    {
+      name: "FIFA Collection",
+      label: "Limited Edition",
+      title: "FIFA World Cup™ Showcase",
+      description: "A curated tribute to global football heritage. Hand-crafted with custom textured details, championship motifs, and limited-edition design highlights.",
+      image: "/mens-wallet/fifa-world-cup-wallet-7/WhatsApp Image 2026-06-26 at 12.05.39 AM.jpeg",
+      href: "#/category/Men's Small Leather Goods"
     }
   ];
 
@@ -33,47 +40,47 @@ export default function CategoriesPage() {
     <main className="categories-page container" style={{ paddingTop: '130px', paddingBottom: '80px' }}>
       {/* Section Header */}
       <div className="section-title-wrap" style={{ marginBottom: '4rem', textAlign: 'center' }}>
-        <span className="section-subtitle font-sans">Goldstags Portfolios</span>
-        <h1 className="section-title" style={{ fontSize: '2.5rem' }}>Curated Brand Categories</h1>
-        <p style={{ maxWidth: '600px', margin: '1rem auto 0', color: 'hsl(var(--text-muted))' }}>
+        <span className="section-subtitle">Goldstags Portfolios</span>
+        <h1 className="section-title text-uppercase" style={{ fontSize: '2.25rem', letterSpacing: '0.15em' }}>Curated Brand Categories</h1>
+        <p style={{ maxWidth: '600px', margin: '1rem auto 0', color: '#666666', fontSize: '0.85rem', lineHeight: 1.6 }}>
           Explore our signature craftsmanship across specialized portfolios. Each product is engineered to deliver life-long utility and timeless design.
         </p>
       </div>
 
       {/* Categories Grid */}
-      <div className="categories-vertical-list" style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+      <div className="categories-vertical-list" style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
         {categoriesList.map((cat, idx) => (
           <div 
             key={cat.name} 
-            className="category-hero-tile"
+            className="category-hero-tile responsive-grid-uneven"
             style={{
-              display: 'grid',
-              gridTemplateColumns: idx % 2 === 0 ? '1.1fr 0.9fr' : '0.9fr 1.1fr',
               alignItems: 'center',
-              border: '1px solid var(--border-dim)',
-              borderRadius: '24px',
+              border: '1px solid #e5e5e5',
               overflow: 'hidden',
               background: '#ffffff',
-              boxShadow: 'var(--shadow-heavy)',
-              transition: 'var(--transition-smooth)'
+              transition: 'all 0.3s ease'
             }}
           >
             {/* Image side */}
             <div 
               className="category-tile-image-wrap" 
               style={{ 
-                height: '400px', 
+                height: '420px', 
                 overflow: 'hidden',
-                order: idx % 2 === 0 ? 0 : 1
+                backgroundColor: '#f6f5f3',
+                order: idx % 2 === 0 ? 0 : 1,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
             >
               <img 
                 src={cat.image} 
                 alt={cat.title} 
                 style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
+                  maxHeight: '90%',
+                  maxWidth: '90%',
+                  objectFit: 'contain',
                   transition: 'transform 0.8s ease'
                 }}
                 className="category-bg-image"
@@ -86,40 +93,39 @@ export default function CategoriesPage() {
               style={{ 
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center'
+                justifyContent: 'center',
+                padding: '3rem'
               }}
             >
               <span 
                 style={{ 
-                  color: 'hsl(var(--amber-gold))', 
-                  fontSize: '0.85rem', 
-                  fontWeight: 700, 
+                  color: '#666666', 
+                  fontSize: '0.75rem', 
+                  fontWeight: 600, 
                   textTransform: 'uppercase', 
-                  letterSpacing: '0.15em',
+                  letterSpacing: '0.2em',
                   marginBottom: '0.75rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
+                  display: 'block'
                 }}
               >
-                <Shield size={14} />
                 {cat.label}
               </span>
               <h2 
                 style={{ 
                   fontFamily: 'var(--font-serif)', 
-                  fontSize: '2rem', 
-                  color: 'hsl(var(--text-silk))', 
-                  lineHeight: '1.2',
-                  marginBottom: '1.25rem' 
+                  fontSize: '1.75rem', 
+                  color: '#000000', 
+                  lineHeight: '1.3',
+                  marginBottom: '1.25rem',
+                  fontWeight: 400
                 }}
               >
                 {cat.title}
               </h2>
               <p 
                 style={{ 
-                  color: 'hsl(var(--text-muted))', 
-                  fontSize: '0.95rem', 
+                  color: '#666666', 
+                  fontSize: '0.85rem', 
                   lineHeight: '1.6', 
                   marginBottom: '2rem' 
                 }}
@@ -129,13 +135,13 @@ export default function CategoriesPage() {
               
               <div>
                 <button 
-                  className="btn-primary"
+                  className="lv-btn-pill"
+                  style={{ width: 'auto', display: 'inline-block', padding: '0.6rem 2rem' }}
                   onClick={() => {
                     window.location.hash = cat.href;
                   }}
                 >
                   Discover Collection
-                  <ChevronRight size={16} />
                 </button>
               </div>
             </div>
