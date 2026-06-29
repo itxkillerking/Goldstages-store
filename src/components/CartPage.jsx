@@ -283,6 +283,7 @@ export default function CartPage({ onRequireAuth }) {
                   {cart.map((item) => (
                     <div 
                       key={item.id}
+                      className="cart-page-item"
                       style={{
                         display: 'flex',
                         padding: '2rem 0',
@@ -292,8 +293,8 @@ export default function CartPage({ onRequireAuth }) {
                       }}
                     >
                       {/* Product Image */}
-                      <div style={{ width: '180px', height: '180px', backgroundColor: '#f6f5f3', flexShrink: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                        <img 
+                      <div className="cart-page-img-container" style={{ width: '180px', height: '180px', backgroundColor: '#f6f5f3', flexShrink: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <img loading="lazy" decoding="async" 
                           src={item.image} 
                           alt={item.title} 
                           style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '10px' }} 
@@ -305,12 +306,12 @@ export default function CartPage({ onRequireAuth }) {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                           <div>
                             <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#666666', marginBottom: '0.5rem', display: 'block' }}>{item.category}</span>
-                            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.25rem', fontWeight: 400, margin: '0 0 1rem', color: '#19110b', lineHeight: 1.3, maxWidth: '80%' }}>{item.title}</h3>
+                            <h3 className="cart-page-item-title" style={{ fontFamily: 'var(--font-sans)', fontSize: '1.25rem', fontWeight: 400, margin: '0 0 1rem', color: '#19110b', lineHeight: 1.3, maxWidth: '80%' }}>{item.title}</h3>
                           </div>
                           <span style={{ fontSize: '1.1rem', fontWeight: 400, color: '#19110b' }}>${item.price.toLocaleString()}</span>
                         </div>
                         
-                        <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                        <div className="cart-page-item-actions" style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem', flexWrap: 'wrap' }}>
                           <button 
                             onClick={() => removeItem(item.id)}
                             style={{ 
@@ -690,6 +691,26 @@ export default function CartPage({ onRequireAuth }) {
           }
           .cart-grid-lv > div:last-child {
             position: static !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .cart-page-item {
+            gap: 1rem !important;
+            padding: 1.5rem 0 !important;
+          }
+          .cart-page-img-container {
+            width: 110px !important;
+            height: 110px !important;
+          }
+          .cart-page-item-title {
+            font-size: 1rem !important;
+            max-width: 100% !important;
+            margin-bottom: 0.5rem !important;
+          }
+          .cart-page-item-actions {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.5rem !important;
           }
         }
       `}</style>

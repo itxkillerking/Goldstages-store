@@ -14,9 +14,14 @@ export default function Hero() {
     >
       {/* Full-width hero image */}
       <img
-        src="/hero-section-image/fifa-world-cup-pic.png"
+        src="/hero-section-image/fifa-world-cup-pic.webp"
         alt="Goldstags FIFA World Cup Limited Edition Wallet"
-        style={{ width: '100%', height: 'auto', display: 'block' }}
+        loading="eager"
+        fetchPriority="high"
+        decoding="sync"
+        width="1920"
+        height="800"
+        style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '2.4 / 1' }}
       />
 
       {/* Explore Collection CTA — glass/transparent style, bottom-right */}

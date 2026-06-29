@@ -3,9 +3,10 @@ import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import LoaderIcon from './LoaderIcon';
 
-export default function ProductCard({ product, variant = 'lv', onOpenCart, onRequireAuth }) {
+export default function ProductCard({ product, variant, onOpenCart, onRequireAuth }) {
   const { addToCart, currentUser } = useCart();
   const imgRef = useRef(null);
+  const scrollContainerRef = useRef(null);
   const [isAdding, setIsAdding] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
@@ -27,12 +28,13 @@ export default function ProductCard({ product, variant = 'lv', onOpenCart, onReq
     currentImagesArray = [product.image];
   }
 
-  const currentImage = currentImagesArray[activeImageIndex] || product.image;
-
   useEffect(() => {
     if (hasColors) {
       setSelectedColor(product.colors[0]);
       setActiveImageIndex(0);
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      }
     }
   }, [product, hasColors]);
 
@@ -49,17 +51,6 @@ export default function ProductCard({ product, variant = 'lv', onOpenCart, onReq
     window.addEventListener('wishlist-updated', checkWishlist);
     return () => window.removeEventListener('wishlist-updated', checkWishlist);
   }, [product.id]);
-
-  // Auto slide effect
-  useEffect(() => {
-    let intervalId;
-    if (isHovering && currentImagesArray.length > 1 && variant === 'lv') {
-      intervalId = setInterval(() => {
-        setActiveImageIndex((prev) => (prev + 1) % currentImagesArray.length);
-      }, 1500); // cycle every 1.5s
-    }
-    return () => clearInterval(intervalId);
-  }, [isHovering, currentImagesArray.length, variant]);
 
   const handleWishlistToggle = (e) => {
     e.preventDefault();
@@ -107,46 +98,9 @@ export default function ProductCard({ product, variant = 'lv', onOpenCart, onReq
     }
     setIsAdding(true);
 
-    const imgElement = imgRef.current;
-    const cartButton = document.getElementById('cart-trigger-btn');
-
-    if (imgElement && cartButton) {
-      const imgRect = imgElement.getBoundingClientRect();
-      const cartRect = cartButton.getBoundingClientRect();
-
-      const floatingBalloon = document.createElement('img');
-      floatingBalloon.src = currentImage;
-      floatingBalloon.className = 'balloon-fly';
-      
-      floatingBalloon.style.left = `${imgRect.left}px`;
-      floatingBalloon.style.top = `${imgRect.top}px`;
-      floatingBalloon.style.width = `${imgRect.width}px`;
-      floatingBalloon.style.height = `${imgRect.height}px`;
-      
-      const startCenterX = imgRect.left + imgRect.width / 2;
-      const startCenterY = imgRect.top + imgRect.height / 2;
-      const endCenterX = cartRect.left + cartRect.width / 2;
-      const endCenterY = cartRect.top + cartRect.height / 2;
-      
-      const deltaX = endCenterX - startCenterX;
-      const deltaY = endCenterY - startCenterY;
-
-      floatingBalloon.style.setProperty('--fly-x', `${deltaX}px`);
-      floatingBalloon.style.setProperty('--fly-y', `${deltaY}px`);
-
-      document.body.appendChild(floatingBalloon);
-
-      setTimeout(() => {
-        floatingBalloon.remove();
-        addToCart(cartProduct);
-        setIsAdding(false);
-        if (onOpenCart) onOpenCart();
-      }, 1050);
-    } else {
-      addToCart(cartProduct);
-      setIsAdding(false);
-      if (onOpenCart) onOpenCart();
-    }
+    addToCart(cartProduct);
+    setIsAdding(false);
+    if (onOpenCart) onOpenCart();
   };
 
   const handleCardClick = () => {
@@ -154,120 +108,43 @@ export default function ProductCard({ product, variant = 'lv', onOpenCart, onReq
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const nextImage = (e) => {
+  const scrollToNextImage = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setActiveImageIndex((prev) => (prev + 1) % currentImagesArray.length);
+    if (scrollContainerRef.current) {
+      const nextIndex = (activeImageIndex + 1) % currentImagesArray.length;
+      const scrollAmount = scrollContainerRef.current.clientWidth * nextIndex;
+      scrollContainerRef.current.scrollTo({ left: scrollAmount, behavior: 'smooth' });
+      setActiveImageIndex(nextIndex);
+    }
   };
 
-  const prevImage = (e) => {
+  const scrollToPrevImage = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setActiveImageIndex((prev) => (prev - 1 + currentImagesArray.length) % currentImagesArray.length);
+    if (scrollContainerRef.current) {
+      const prevIndex = (activeImageIndex - 1 + currentImagesArray.length) % currentImagesArray.length;
+      const scrollAmount = scrollContainerRef.current.clientWidth * prevIndex;
+      scrollContainerRef.current.scrollTo({ left: scrollAmount, behavior: 'smooth' });
+      setActiveImageIndex(prevIndex);
+    }
   };
 
-  // HOMEPAGE VARIANT - Original Design
-  if (variant === 'homepage') {
-    return (
-      <article className="product-card" onClick={handleCardClick} style={{ cursor: 'pointer' }}>
-        <div className="product-image-container" style={{ position: 'relative' }}>
-          <img 
-            ref={imgRef}
-            src={currentImage} 
-            alt={product.title} 
-            className="product-image"
-            loading="lazy"
-          />
-          {hasColors && currentImagesArray.length > 1 && (
-            <div className="product-card-slides" style={{ position: 'absolute', bottom: '12px', left: '0', right: '0', display: 'flex', justifyContent: 'center', gap: '6px', zIndex: 10 }} onClick={e => e.stopPropagation()}>
-              {currentImagesArray.map((img, idx) => (
-                <button
-                  key={idx}
-                  style={{
-                    width: activeImageIndex === idx ? '16px' : '6px',
-                    height: '6px',
-                    borderRadius: '3px',
-                    backgroundColor: activeImageIndex === idx ? '#000000' : '#bbbbbb',
-                    border: 'none',
-                    padding: 0,
-                    cursor: 'pointer',
-                    transition: 'all 0.25s ease'
-                  }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setActiveImageIndex(idx);
-                  }}
-                  onMouseEnter={() => setActiveImageIndex(idx)}
-                />
-              ))}
-            </div>
-          )}
-          <button 
-            className={`lv-heart-btn ${isWishlisted ? 'active' : ''}`}
-            onClick={handleWishlistToggle}
-            aria-label={isWishlisted ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
-          >
-            <Heart size={16} fill={isWishlisted ? "currentColor" : "none"} />
-          </button>
-        </div>
-        {hasColors && (
-          <div className="product-card-colors" style={{ display: 'flex', gap: '8px', padding: '8px 12px 0 12px', justifyContent: 'flex-start' }} onClick={e => e.stopPropagation()}>
-            {product.colors.map((color) => (
-              <button
-                key={color.name}
-                style={{
-                  width: '14px',
-                  height: '14px',
-                  borderRadius: '50%',
-                  backgroundColor: color.code,
-                  border: selectedColor && selectedColor.name === color.name ? '1px solid #000' : '1px solid #ccc',
-                  boxShadow: selectedColor && selectedColor.name === color.name ? '0 0 0 1.5px #fff, 0 0 0 2.5px #000' : 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  transition: 'transform 0.2s'
-                }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setSelectedColor(color);
-                  setActiveImageIndex(0);
-                }}
-                title={color.name}
-              />
-            ))}
-          </div>
-        )}
-        <div className="product-info-row">
-          <span className="product-category">{product.category}</span>
-          <h3 className="product-title">{product.title}</h3>
-        </div>
-        <div className="product-footer">
-          <div className="product-price">
-            <span className="product-price-symbol">$</span>
-            {product.price}
-          </div>
-          <button 
-            className="lv-btn-pill"
-            onClick={handleAddToCart}
-            disabled={isAdding}
-            aria-label={`Add ${product.title} to cart`}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
-          >
-            {isAdding ? (
-              <>
-                <LoaderIcon size={16} color="#000000" />
-                <span>Adding...</span>
-              </>
-            ) : 'Add to Bag'}
-          </button>
-        </div>
-      </article>
-    );
-  }
+  const handleScroll = () => {
+    if (scrollContainerRef.current) {
+      const scrollLeft = scrollContainerRef.current.scrollLeft;
+      const width = scrollContainerRef.current.clientWidth;
+      const newIndex = Math.round(scrollLeft / width);
+      if (newIndex !== activeImageIndex) {
+        setActiveImageIndex(newIndex);
+      }
+    }
+  };
 
-  // LV VARIANT - New Minimalist Design
   return (
     <article 
       onClick={handleCardClick} 
+      className="lv-unified-product-card"
       style={{ 
         cursor: 'pointer', 
         display: 'flex', 
@@ -275,72 +152,105 @@ export default function ProductCard({ product, variant = 'lv', onOpenCart, onReq
         width: '100%', 
         textDecoration: 'none', 
         color: 'inherit',
-        backgroundColor: '#f6f5f3',
+        backgroundColor: 'transparent',
         transition: 'opacity 0.2s ease',
         position: 'relative'
       }}
-      onMouseEnter={(e) => {
-        setIsHovering(true);
-      }}
-      onMouseLeave={(e) => {
-        setIsHovering(false);
-      }}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
     >
       <div 
         style={{ 
           position: 'relative', 
-          backgroundColor: 'transparent', 
+          backgroundColor: '#f6f5f3', 
           width: '100%', 
           aspectRatio: '1 / 1',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
           overflow: 'hidden',
-          padding: '2rem'
+          marginBottom: '1rem'
         }}
       >
-        <img 
-          ref={imgRef}
-          src={currentImage} 
-          alt={product.title} 
-          style={{ width: '85%', height: '85%', objectFit: 'contain', transition: 'opacity 0.3s ease' }}
-          loading="lazy"
-        />
+        {/* Scrollable Image Container */}
+        <div 
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+          className="hide-scrollbar"
+          style={{
+            display: 'flex',
+            overflowX: currentImagesArray.length > 1 ? 'auto' : 'hidden',
+            scrollSnapType: 'x mandatory',
+            width: '100%',
+            height: '100%',
+            scrollBehavior: 'smooth',
+            WebkitOverflowScrolling: 'touch'
+          }}
+        >
+          {currentImagesArray.map((imgSrc, idx) => (
+            <div 
+              key={idx} 
+              style={{ 
+                flex: '0 0 100%', 
+                scrollSnapAlign: 'start', 
+                display: 'flex', 
+                justifyContent: 'center', 
+                alignItems: 'center',
+                padding: '2rem'
+              }}
+            >
+              <img 
+                src={imgSrc} 
+                alt={`${product.title} - View ${idx + 1}`} 
+                style={{ width: '90%', height: '90%', objectFit: 'contain', transition: 'opacity 0.3s ease' }}
+              />
+            </div>
+          ))}
+        </div>
 
-        {/* Hover Navigation Arrows */}
+        {/* Hover Navigation Arrows (Desktop) */}
         {isHovering && currentImagesArray.length > 1 && (
           <>
             <button 
-              onClick={prevImage}
+              onClick={scrollToPrevImage}
               style={{
                 position: 'absolute',
                 left: '10px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                background: 'none',
+                background: 'rgba(255, 255, 255, 0.7)',
+                borderRadius: '50%',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#666666',
-                padding: '5px'
+                color: '#19110b',
+                width: '32px',
+                height: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
               }}
             >
-              <ChevronLeft size={24} strokeWidth={1} />
+              <ChevronLeft size={20} strokeWidth={1.5} />
             </button>
             <button 
-              onClick={nextImage}
+              onClick={scrollToNextImage}
               style={{
                 position: 'absolute',
                 right: '10px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                background: 'none',
+                background: 'rgba(255, 255, 255, 0.7)',
+                borderRadius: '50%',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#666666',
-                padding: '5px'
+                color: '#19110b',
+                width: '32px',
+                height: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
               }}
             >
-              <ChevronRight size={24} strokeWidth={1} />
+              <ChevronRight size={20} strokeWidth={1.5} />
             </button>
           </>
         )}
@@ -350,60 +260,83 @@ export default function ProductCard({ product, variant = 'lv', onOpenCart, onReq
           onClick={handleWishlistToggle}
           style={{
             position: 'absolute',
-            top: '15px',
-            right: '15px',
+            bottom: '12px',
+            right: '12px',
             background: 'none',
             border: 'none',
             cursor: 'pointer',
             padding: '5px',
             color: '#19110b',
-            transition: 'transform 0.2s'
+            transition: 'transform 0.2s',
+            zIndex: 10
           }}
           aria-label={isWishlisted ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
         >
-          <Heart size={20} strokeWidth={1} fill={isWishlisted ? "currentColor" : "none"} />
+          <Heart size={22} strokeWidth={1.5} fill={isWishlisted ? "currentColor" : "none"} />
         </button>
-      </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', padding: '0 1.5rem 2rem 1.5rem' }}>
-        <span style={{ fontSize: '0.75rem', color: '#666666', fontFamily: 'var(--font-sans)', letterSpacing: '0.05em' }}>New</span>
-        <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 400, fontFamily: 'var(--font-sans)', color: '#19110b' }}>
-          {product.title}
-        </h3>
-        <div style={{ fontSize: '0.9rem', color: '#666666', fontFamily: 'var(--font-sans)' }}>
-          ${product.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-        </div>
-        
-        {/* Colors Selection - LV Style */}
-        {hasColors && (
-          <div style={{ display: 'flex', gap: '6px', marginTop: '0.75rem' }} onClick={e => e.stopPropagation()}>
-            {product.colors.map((color) => (
-              <button
-                key={color.name}
+        {/* Scroll Progress Dots */}
+        {currentImagesArray.length > 1 && (
+          <div style={{ position: 'absolute', bottom: '12px', left: '0', right: '0', display: 'flex', justifyContent: 'center', gap: '6px', pointerEvents: 'none' }}>
+            {currentImagesArray.map((_, idx) => (
+              <div
+                key={idx}
                 style={{
-                  width: '12px',
-                  height: '12px',
-                  borderRadius: '50%',
-                  backgroundColor: color.code,
-                  border: selectedColor && selectedColor.name === color.name ? '1px solid #19110b' : '1px solid #d9d9d9',
-                  boxShadow: selectedColor && selectedColor.name === color.name ? '0 0 0 1px #f6f5f3 inset' : 'none',
-                  padding: 0,
-                  cursor: 'pointer'
+                  width: activeImageIndex === idx ? '16px' : '6px',
+                  height: '6px',
+                  borderRadius: '3px',
+                  backgroundColor: activeImageIndex === idx ? '#19110b' : 'rgba(0,0,0,0.2)',
+                  transition: 'all 0.3s ease'
                 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setSelectedColor(color);
-                  setActiveImageIndex(0);
-                }}
-                onMouseEnter={() => {
-                  setSelectedColor(color);
-                  setActiveImageIndex(0);
-                }}
-                title={color.name}
               />
             ))}
           </div>
         )}
+      </div>
+
+      {/* Info Section - Left Aligned to match reference */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0 0.25rem' }}>
+        <span style={{ fontSize: '0.75rem', color: '#666666', fontFamily: 'var(--font-sans)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          {product.category}
+        </span>
+        <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 400, fontFamily: 'var(--font-sans)', color: '#19110b', lineHeight: '1.4' }}>
+          {product.title}
+        </h3>
+        
+        {/* Colors Selection - LV Style (Bottom left aligned with price) */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.95rem', color: '#19110b', fontFamily: 'var(--font-sans)' }}>
+            ${product.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+          </div>
+
+          {hasColors && (
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }} onClick={e => e.stopPropagation()}>
+              {product.colors.map((color) => (
+                <button
+                  key={color.name}
+                  style={{
+                    width: '14px',
+                    height: '14px',
+                    borderRadius: '50%',
+                    backgroundColor: color.code,
+                    border: selectedColor && selectedColor.name === color.name ? '1px solid #19110b' : '1px solid #d9d9d9',
+                    boxShadow: selectedColor && selectedColor.name === color.name ? '0 0 0 1.5px #ffffff inset' : 'none',
+                    padding: 0,
+                    cursor: 'pointer'
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSelectedColor(color);
+                    setActiveImageIndex(0);
+                    if (scrollContainerRef.current) scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+                  }}
+                  title={color.name}
+                />
+              ))}
+              {product.colors.length > 0 && <span style={{ fontSize: '0.75rem', color: '#666666', marginLeft: '2px' }}>+ {product.colors.length}</span>}
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );

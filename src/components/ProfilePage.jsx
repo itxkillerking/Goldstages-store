@@ -1064,7 +1064,7 @@ startxref
                                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                                   padding: '0.5rem', border: '1px solid #f0f0f0'
                                 }}>
-                                  <img 
+                                  <img loading="lazy" decoding="async" 
                                     src={getProductImage(item)} 
                                     alt={item.title} 
                                     style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
@@ -1154,7 +1154,7 @@ startxref
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             padding: '0.5rem', border: '1px solid #f0f0f0'
                           }}>
-                            <img 
+                            <img loading="lazy" decoding="async" 
                               src={item.image} 
                               alt={item.title} 
                               style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
@@ -1257,7 +1257,7 @@ startxref
                         ✕
                       </button>
                       <a href={`#/product/${product.id}`} style={{ display: 'block', textAlign: 'center', backgroundColor: '#f6f6f6', padding: '1rem', marginBottom: '1rem' }}>
-                        <img src={primaryImg} alt={product.title} style={{ maxHeight: '150px', objectFit: 'contain' }} />
+                        <img loading="lazy" decoding="async" src={primaryImg} alt={product.title} style={{ maxHeight: '150px', objectFit: 'contain' }} />
                       </a>
                       <h4 style={{ fontSize: '0.95rem', fontWeight: 500, margin: '0 0 0.5rem 0', color: '#000000' }}>{product.title}</h4>
                       <p style={{ fontSize: '0.9rem', color: '#767676', marginBottom: '1rem' }}>${product.price} USD</p>

@@ -74,7 +74,7 @@ export default function CategoriesPage() {
                 justifyContent: 'center'
               }}
             >
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={cat.image} 
                 alt={cat.title} 
                 style={{

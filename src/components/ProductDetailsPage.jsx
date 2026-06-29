@@ -81,46 +81,9 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
     }
     setIsAdding(true);
 
-    const imgElement = imgRef.current;
-    const cartButton = document.getElementById('cart-trigger-btn');
-
-    if (imgElement && cartButton) {
-      const imgRect = imgElement.getBoundingClientRect();
-      const cartRect = cartButton.getBoundingClientRect();
-
-      const floatingBalloon = document.createElement('img');
-      floatingBalloon.src = currentImage;
-      floatingBalloon.className = 'balloon-fly';
-      
-      floatingBalloon.style.left = `${imgRect.left}px`;
-      floatingBalloon.style.top = `${imgRect.top}px`;
-      floatingBalloon.style.width = `${imgRect.width}px`;
-      floatingBalloon.style.height = `${imgRect.height}px`;
-      
-      const startCenterX = imgRect.left + imgRect.width / 2;
-      const startCenterY = imgRect.top + imgRect.height / 2;
-      const endCenterX = cartRect.left + cartRect.width / 2;
-      const endCenterY = cartRect.top + cartRect.height / 2;
-      
-      const deltaX = endCenterX - startCenterX;
-      const deltaY = endCenterY - startCenterY;
-
-      floatingBalloon.style.setProperty('--fly-x', `${deltaX}px`);
-      floatingBalloon.style.setProperty('--fly-y', `${deltaY}px`);
-
-      document.body.appendChild(floatingBalloon);
-
-      setTimeout(() => {
-        floatingBalloon.remove();
-        addToCart(cartProduct);
-        setIsAdding(false);
-        window.location.hash = '#/cart';
-      }, 1050);
-    } else {
-      addToCart(cartProduct);
-      setIsAdding(false);
-      window.location.hash = '#/cart';
-    }
+    addToCart(cartProduct);
+    setIsAdding(false);
+    window.location.hash = '#/cart';
   };
 
   const rating = 4.8;
@@ -158,7 +121,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
         {/* Left Column: Product Showcase */}
         <div className="details-visual">
           <div className="details-image-container" style={{ borderRadius: 0, border: '1px solid #e5e5e5', background: '#f6f5f3' }}>
-            <img 
+            <img loading="lazy" decoding="async" 
               ref={imgRef}
               src={currentImage} 
               alt={product.title} 
@@ -187,7 +150,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
                     justifyContent: 'center'
                   }}
                 >
-                  <img src={img} alt={`Side view ${idx + 1}`} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                  <img loading="lazy" decoding="async" src={img} alt={`Side view ${idx + 1}`} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                 </button>
               ))}
             </div>
@@ -259,17 +222,17 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
           <div className="details-specs" style={{ marginBottom: '2.5rem' }}>
             <h3 className="specs-heading" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 600, marginBottom: '1rem', borderBottom: '1px solid #e5e5e5', paddingBottom: '0.5rem' }}>Product specifications</h3>
             <div className="specs-table" style={{ fontSize: '0.8rem' }}>
-              <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid #f6f5f3' }}>
-                <span className="spec-label" style={{ color: '#666666' }}>Collection</span>
-                <span className="spec-val" style={{ color: '#000000', fontWeight: 500 }}>Goldstags Curation</span>
+              <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid #f6f5f3', gap: '1rem' }}>
+                <span className="spec-label" style={{ color: '#666666', flexShrink: 0 }}>Collection</span>
+                <span className="spec-val" style={{ color: '#000000', fontWeight: 500, textAlign: 'right' }}>Goldstags Curation</span>
               </div>
-              <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid #f6f5f3' }}>
-                <span className="spec-label" style={{ color: '#666666' }}>Origin</span>
-                <span className="spec-val" style={{ color: '#000000', fontWeight: 500 }}>Handcrafted</span>
+              <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid #f6f5f3', gap: '1rem' }}>
+                <span className="spec-label" style={{ color: '#666666', flexShrink: 0 }}>Origin</span>
+                <span className="spec-val" style={{ color: '#000000', fontWeight: 500, textAlign: 'right' }}>Handcrafted</span>
               </div>
-              <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid #f6f5f3' }}>
-                <span className="spec-label" style={{ color: '#666666' }}>Material</span>
-                <span className="spec-val" style={{ color: '#000000', fontWeight: 500 }}>
+              <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.6rem 0', borderBottom: '1px solid #f6f5f3', gap: '1rem' }}>
+                <span className="spec-label" style={{ color: '#666666', flexShrink: 0 }}>Material</span>
+                <span className="spec-val" style={{ color: '#000000', fontWeight: 500, textAlign: 'right' }}>
                   {product.category === 'Knives' && 'Damascus / High-Carbon Steel'}
                   {product.category === 'Jackets' && 'Hydro-repellent Breathable Membrane'}
                   {product.category.includes('Leather') && 'Vegetable-Tanned Full-Grain Leather'}
@@ -291,7 +254,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
           </div>
 
           {/* Trust Badges */}
-          <div className="trust-badges-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', borderTop: '1px solid #e5e5e5', paddingTop: '2rem' }}>
+          <div className="trust-badges-grid" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', borderTop: '1px solid #e5e5e5', borderBottom: '1px solid #e5e5e5', padding: '2rem 0', width: '100%', margin: '0 auto' }}>
             <div className="trust-badge" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', textAlign: 'center' }}>
               <ShieldCheck size={18} style={{ color: '#000000' }} />
               <span style={{ fontSize: '0.7rem', color: '#666666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Lifetime Warranty</span>
@@ -345,10 +308,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
           </div>
 
           {/* Two-Column Grid: Description & Features */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1.2fr 1fr',
-            gap: '4rem',
+          <div className="details-grid" style={{
             marginBottom: '4rem'
           }}>
             {/* Left Column: Story & Style */}
@@ -444,15 +404,13 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
           </div>
 
           {/* Section: Limited Edition Details & Starting Price */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '3rem',
+          <div className="details-grid" style={{
             background: '#fdfdfd',
             border: '1px solid #eaeaea',
             borderRadius: '12px',
             padding: '3rem',
-            marginBottom: '4rem'
+            marginBottom: '4rem',
+            gap: '3rem'
           }}>
             <div>
               <h3 style={{
@@ -470,7 +428,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
               </p>
             </div>
 
-            <div style={{ borderLeft: '1px solid #eaeaea', paddingLeft: '3rem' }}>
+            <div className="responsive-border-left" style={{ borderColor: '#eaeaea', paddingLeft: '3rem' }}>
               <h3 style={{
                 fontSize: '0.85rem',
                 fontWeight: 600,
@@ -506,7 +464,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
             padding: '3rem',
             marginBottom: '4rem'
           }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '4rem' }}>
+            <div className="details-grid">
               <div>
                 <h3 style={{
                   fontFamily: 'var(--font-serif)',
@@ -544,7 +502,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
                 </div>
               </div>
 
-              <div style={{ borderLeft: '1px solid #e2dbce', paddingLeft: '4rem' }}>
+              <div className="responsive-border-left">
                 <h3 style={{
                   fontSize: '0.8rem',
                   fontWeight: 600,
@@ -555,7 +513,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
                 }}>
                   Terms & Conditions
                 </h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.8rem', color: '#666666', lineHeight: '1.5' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.8rem', color: '#666666', lineHeight: '1.5', textAlign: 'left' }}>
                   {[
                     "Valid for the first 500 verified purchases only.",
                     "Original proof of purchase is required.",
@@ -565,9 +523,9 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
                     "Repairs are typically completed within 10 to 15 business days after inspection.",
                     "Replacement is subject to product availability or an equivalent model."
                   ].map((term, idx) => (
-                    <li key={idx} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
-                      <span style={{ color: '#b98620' }}>•</span>
-                      <span>{term}</span>
+                    <li key={idx} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', textAlign: 'left' }}>
+                      <span style={{ color: '#b98620', flexShrink: 0, marginTop: '2px' }}>•</span>
+                      <span style={{ textAlign: 'left', display: 'block' }}>{term}</span>
                     </li>
                   ))}
                 </ul>
@@ -675,10 +633,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
           </div>
 
           {/* Two-Column Grid: Description & Features */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1.2fr 1fr',
-            gap: '4rem',
+          <div className="details-grid" style={{
             marginBottom: '4rem'
           }}>
             {/* Left Column: Story */}
@@ -743,10 +698,7 @@ export default function ProductDetailsPage({ productId, onOpenCart, onRequireAut
           </div>
 
           {/* Two-Column Grid: Interior & Dimensions */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1.2fr',
-            gap: '4rem',
+          <div className="details-grid" style={{
             marginBottom: '4rem'
           }}>
             {/* Left Column: Interior Specs */}

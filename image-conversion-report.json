@@ -1,0 +1,697 @@
+{
+  "totalOriginalSize": 27664675,
+  "totalWebpSize": 9186004,
+  "filesProcessed": [
+    {
+      "original": "\\public\\bugs-in-website\\WhatsApp Image 2026-06-28 at 8.37.46 PM.jpeg",
+      "webp": "\\public\\bugs-in-website\\WhatsApp Image 2026-06-28 at 8.37.46 PM.webp",
+      "originalSize": 161929,
+      "webpSize": 30344
+    },
+    {
+      "original": "\\public\\bugs-in-website\\WhatsApp Image 2026-06-30 at 1.19.16 AM.jpeg",
+      "webp": "\\public\\bugs-in-website\\WhatsApp Image 2026-06-30 at 1.19.16 AM.webp",
+      "originalSize": 60845,
+      "webpSize": 40700
+    },
+    {
+      "original": "\\public\\footer-i-want.jpeg",
+      "webp": "\\public\\footer-i-want.webp",
+      "originalSize": 46511,
+      "webpSize": 22350
+    },
+    {
+      "original": "\\public\\hero-section-image\\fifa-world-cup-pic.png",
+      "webp": "\\public\\hero-section-image\\fifa-world-cup-pic.webp",
+      "originalSize": 2265283,
+      "webpSize": 234818
+    },
+    {
+      "original": "\\public\\images\\chef-damascus.png",
+      "webp": "\\public\\images\\chef-damascus.webp",
+      "originalSize": 725734,
+      "webpSize": 95406
+    },
+    {
+      "original": "\\public\\images\\chef-santoku.png",
+      "webp": "\\public\\images\\chef-santoku.webp",
+      "originalSize": 607130,
+      "webpSize": 49822
+    },
+    {
+      "original": "\\public\\images\\luxury_monogram_leather.png",
+      "webp": "\\public\\images\\luxury_monogram_leather.webp",
+      "originalSize": 890666,
+      "webpSize": 167700
+    },
+    {
+      "original": "\\public\\images\\outdoor-bushcraft.png",
+      "webp": "\\public\\images\\outdoor-bushcraft.webp",
+      "originalSize": 955109,
+      "webpSize": 172950
+    },
+    {
+      "original": "\\public\\images\\outdoor-hunter.png",
+      "webp": "\\public\\images\\outdoor-hunter.webp",
+      "originalSize": 964371,
+      "webpSize": 198798
+    },
+    {
+      "original": "\\public\\images\\utility-damascus.png",
+      "webp": "\\public\\images\\utility-damascus.webp",
+      "originalSize": 899616,
+      "webpSize": 151584
+    },
+    {
+      "original": "\\public\\images\\utility-folding.png",
+      "webp": "\\public\\images\\utility-folding.webp",
+      "originalSize": 795582,
+      "webpSize": 111048
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.58 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.58 PM.webp",
+      "originalSize": 38723,
+      "webpSize": 35312
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.59 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.59 PM (1).webp",
+      "originalSize": 63273,
+      "webpSize": 55412
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.59 PM (2).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.59 PM (2).webp",
+      "originalSize": 115206,
+      "webpSize": 128124
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.59 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.47.59 PM.webp",
+      "originalSize": 63472,
+      "webpSize": 57926
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.00 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.00 PM (1).webp",
+      "originalSize": 53125,
+      "webpSize": 56852
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.00 PM (2).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.00 PM (2).webp",
+      "originalSize": 87211,
+      "webpSize": 93558
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.00 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.00 PM.webp",
+      "originalSize": 89261,
+      "webpSize": 68442
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM (1).webp",
+      "originalSize": 151374,
+      "webpSize": 154884
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM (2).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM (2).webp",
+      "originalSize": 26523,
+      "webpSize": 22032
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM (3).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM (3).webp",
+      "originalSize": 93748,
+      "webpSize": 115166
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.01 PM.webp",
+      "originalSize": 167414,
+      "webpSize": 128808
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.02 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.02 PM (1).webp",
+      "originalSize": 47600,
+      "webpSize": 34108
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.02 PM (2).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.02 PM (2).webp",
+      "originalSize": 135049,
+      "webpSize": 96454
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.02 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.02 PM.webp",
+      "originalSize": 169830,
+      "webpSize": 131618
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM (1).webp",
+      "originalSize": 115266,
+      "webpSize": 67178
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM (2).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM (2).webp",
+      "originalSize": 176873,
+      "webpSize": 146516
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM (3).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM (3).webp",
+      "originalSize": 150562,
+      "webpSize": 111300
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.03 PM.webp",
+      "originalSize": 133959,
+      "webpSize": 93376
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.04 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.04 PM (1).webp",
+      "originalSize": 97579,
+      "webpSize": 107112
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.04 PM (2).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.04 PM (2).webp",
+      "originalSize": 56646,
+      "webpSize": 32650
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.04 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.04 PM.webp",
+      "originalSize": 32045,
+      "webpSize": 22762
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.05 PM (1).jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.05 PM (1).webp",
+      "originalSize": 77298,
+      "webpSize": 49516
+    },
+    {
+      "original": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.05 PM.jpeg",
+      "webp": "\\public\\images_of_products\\WhatsApp Image 2026-05-25 at 7.48.05 PM.webp",
+      "originalSize": 90312,
+      "webpSize": 65354
+    },
+    {
+      "original": "\\public\\jackets\\jacket-ad-image-1.png",
+      "webp": "\\public\\jackets\\jacket-ad-image-1.webp",
+      "originalSize": 2354891,
+      "webpSize": 94008
+    },
+    {
+      "original": "\\public\\jackets\\jacket-ad-image-2.png",
+      "webp": "\\public\\jackets\\jacket-ad-image-2.webp",
+      "originalSize": 3143996,
+      "webpSize": 193902
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM (1).jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM (1).webp",
+      "originalSize": 115266,
+      "webpSize": 67178
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM (2).jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM (2).webp",
+      "originalSize": 176873,
+      "webpSize": 146516
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM (3).jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM (3).webp",
+      "originalSize": 150562,
+      "webpSize": 111300
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM.jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.03 PM.webp",
+      "originalSize": 133959,
+      "webpSize": 93376
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.04 PM (1).jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.04 PM (1).webp",
+      "originalSize": 97579,
+      "webpSize": 107112
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.04 PM (2).jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.04 PM (2).webp",
+      "originalSize": 56646,
+      "webpSize": 32650
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.04 PM.jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.04 PM.webp",
+      "originalSize": 32045,
+      "webpSize": 22762
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.05 PM (1).jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.05 PM (1).webp",
+      "originalSize": 77298,
+      "webpSize": 49516
+    },
+    {
+      "original": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.05 PM.jpeg",
+      "webp": "\\public\\jackets\\WhatsApp Image 2026-05-25 at 7.48.05 PM.webp",
+      "originalSize": 90312,
+      "webpSize": 65354
+    },
+    {
+      "original": "\\public\\knives\\knvies-ad-image.png",
+      "webp": "\\public\\knives\\knvies-ad-image.webp",
+      "originalSize": 2536615,
+      "webpSize": 134054
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.58 PM.jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.58 PM.webp",
+      "originalSize": 38723,
+      "webpSize": 35312
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.59 PM (1).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.59 PM (1).webp",
+      "originalSize": 63273,
+      "webpSize": 55412
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.59 PM (2).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.59 PM (2).webp",
+      "originalSize": 115206,
+      "webpSize": 128124
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.59 PM.jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.47.59 PM.webp",
+      "originalSize": 63472,
+      "webpSize": 57926
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.00 PM (1).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.00 PM (1).webp",
+      "originalSize": 53125,
+      "webpSize": 56852
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.00 PM (2).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.00 PM (2).webp",
+      "originalSize": 87211,
+      "webpSize": 93558
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.00 PM.jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.00 PM.webp",
+      "originalSize": 89261,
+      "webpSize": 68442
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM (1).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM (1).webp",
+      "originalSize": 151374,
+      "webpSize": 154884
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM (2).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM (2).webp",
+      "originalSize": 26523,
+      "webpSize": 22032
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM (3).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM (3).webp",
+      "originalSize": 93748,
+      "webpSize": 115166
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM.jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.01 PM.webp",
+      "originalSize": 167414,
+      "webpSize": 128808
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.02 PM (1).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.02 PM (1).webp",
+      "originalSize": 47600,
+      "webpSize": 34108
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.02 PM (2).jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.02 PM (2).webp",
+      "originalSize": 135049,
+      "webpSize": 96454
+    },
+    {
+      "original": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.02 PM.jpeg",
+      "webp": "\\public\\knives\\WhatsApp Image 2026-05-25 at 7.48.02 PM.webp",
+      "originalSize": 169830,
+      "webpSize": 131618
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.39 AM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.39 AM (1).webp",
+      "originalSize": 315545,
+      "webpSize": 318762
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.39 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.39 AM.webp",
+      "originalSize": 106541,
+      "webpSize": 115662
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.40 AM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.40 AM (1).webp",
+      "originalSize": 100212,
+      "webpSize": 110078
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.40 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7\\WhatsApp Image 2026-06-26 at 12.05.40 AM.webp",
+      "originalSize": 115910,
+      "webpSize": 137470
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.47 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.47 AM.webp",
+      "originalSize": 93337,
+      "webpSize": 98360
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.48 AM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.48 AM (1).webp",
+      "originalSize": 93948,
+      "webpSize": 102054
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.48 AM (2).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.48 AM (2).webp",
+      "originalSize": 68011,
+      "webpSize": 66076
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.48 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-light-blue\\WhatsApp Image 2026-06-26 at 12.31.48 AM.webp",
+      "originalSize": 90024,
+      "webpSize": 94324
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM (1).webp",
+      "originalSize": 34494,
+      "webpSize": 23648
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM (2).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM (2).webp",
+      "originalSize": 46208,
+      "webpSize": 43788
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM (3).jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM (3).webp",
+      "originalSize": 37964,
+      "webpSize": 30174
+    },
+    {
+      "original": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\fifa-world-cup-wallet-7-color-white\\WhatsApp Image 2026-06-26 at 12.24.35 AM.webp",
+      "originalSize": 38708,
+      "webpSize": 28620
+    },
+    {
+      "original": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.08 AM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.08 AM (1).webp",
+      "originalSize": 89197,
+      "webpSize": 93204
+    },
+    {
+      "original": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.08 AM (2).jpeg",
+      "webp": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.08 AM (2).webp",
+      "originalSize": 89476,
+      "webpSize": 93914
+    },
+    {
+      "original": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.08 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.08 AM.webp",
+      "originalSize": 89681,
+      "webpSize": 95446
+    },
+    {
+      "original": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.09 AM.jpeg",
+      "webp": "\\public\\mens-wallet\\Passport organisers\\WhatsApp Image 2026-06-26 at 12.06.09 AM.webp",
+      "originalSize": 77149,
+      "webpSize": 80194
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0009.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0009.webp",
+      "originalSize": 88927,
+      "webpSize": 78182
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0010.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0010.webp",
+      "originalSize": 57292,
+      "webpSize": 41864
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0011.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0011.webp",
+      "originalSize": 89733,
+      "webpSize": 80216
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0012.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-1\\IMG-20260613-WA0012.webp",
+      "originalSize": 68074,
+      "webpSize": 57008
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0006.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0006.webp",
+      "originalSize": 38438,
+      "webpSize": 20554
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0007.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0007.webp",
+      "originalSize": 81383,
+      "webpSize": 69340
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0008.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0008.webp",
+      "originalSize": 62577,
+      "webpSize": 46266
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0013.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-2\\IMG-20260613-WA0013.webp",
+      "originalSize": 176463,
+      "webpSize": 168730
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-2-blue-color\\IMG-20260613-WA0032.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-2-blue-color\\IMG-20260613-WA0032.webp",
+      "originalSize": 88487,
+      "webpSize": 82100
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-3\\IMG-20260613-WA0025.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-3\\IMG-20260613-WA0025.webp",
+      "originalSize": 67197,
+      "webpSize": 51302
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-3\\IMG-20260613-WA0028.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-3\\IMG-20260613-WA0028.webp",
+      "originalSize": 74351,
+      "webpSize": 66110
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-3\\IMG-20260613-WA0030.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-3\\IMG-20260613-WA0030.webp",
+      "originalSize": 65145,
+      "webpSize": 56182
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-4\\IMG-20260613-WA0014.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-4\\IMG-20260613-WA0014.webp",
+      "originalSize": 119335,
+      "webpSize": 108812
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-4\\IMG-20260613-WA0016.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-4\\IMG-20260613-WA0016.webp",
+      "originalSize": 93717,
+      "webpSize": 80310
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-4\\IMG-20260613-WA0031.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-4\\IMG-20260613-WA0031.webp",
+      "originalSize": 50359,
+      "webpSize": 40598
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5\\89592566-d973-4031-babe-c61fdbdfe990.png",
+      "webp": "\\public\\mens-wallet\\wallet-5\\89592566-d973-4031-babe-c61fdbdfe990.webp",
+      "originalSize": 59029,
+      "webpSize": 9014
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5\\9999db8a-1e0f-49e1-9496-761915079ffb.png",
+      "webp": "\\public\\mens-wallet\\wallet-5\\9999db8a-1e0f-49e1-9496-761915079ffb.webp",
+      "originalSize": 68259,
+      "webpSize": 8900
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0017.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0017.webp",
+      "originalSize": 48233,
+      "webpSize": 30110
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0018.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0018.webp",
+      "originalSize": 167420,
+      "webpSize": 75694
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0019.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0019.webp",
+      "originalSize": 60652,
+      "webpSize": 50340
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0020.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-5\\IMG-20260613-WA0020.webp",
+      "originalSize": 131221,
+      "webpSize": 128644
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-blue-color\\24836953-aa32-44ea-97d0-f7b210efc495.png",
+      "webp": "\\public\\mens-wallet\\wallet-5-blue-color\\24836953-aa32-44ea-97d0-f7b210efc495.webp",
+      "originalSize": 102548,
+      "webpSize": 7250
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-blue-color\\7731d0af-a76a-4150-ab8b-c8e5f07899b8.png",
+      "webp": "\\public\\mens-wallet\\wallet-5-blue-color\\7731d0af-a76a-4150-ab8b-c8e5f07899b8.webp",
+      "originalSize": 99356,
+      "webpSize": 9004
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-blue-color\\WhatsApp Image 2026-06-25 at 10.56.39 PM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-blue-color\\WhatsApp Image 2026-06-25 at 10.56.39 PM (1).webp",
+      "originalSize": 85135,
+      "webpSize": 61614
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-blue-color\\WhatsApp Image 2026-06-25 at 10.56.39 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-blue-color\\WhatsApp Image 2026-06-25 at 10.56.39 PM.webp",
+      "originalSize": 55581,
+      "webpSize": 52904
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-blue-color\\WhatsApp Image 2026-06-25 at 10.58.53 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-blue-color\\WhatsApp Image 2026-06-25 at 10.58.53 PM.webp",
+      "originalSize": 118350,
+      "webpSize": 95852
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.47.10 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.47.10 PM.webp",
+      "originalSize": 57990,
+      "webpSize": 52550
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.47.51 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.47.51 PM.webp",
+      "originalSize": 40981,
+      "webpSize": 32912
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.48.03 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.48.03 PM.webp",
+      "originalSize": 53841,
+      "webpSize": 49054
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.50.34 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-brown-color\\WhatsApp Image 2026-06-25 at 11.50.34 PM.webp",
+      "originalSize": 61074,
+      "webpSize": 57432
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-maroon-color\\8829977d-8da0-4f7d-bde9-daf634690917.png",
+      "webp": "\\public\\mens-wallet\\wallet-5-maroon-color\\8829977d-8da0-4f7d-bde9-daf634690917.webp",
+      "originalSize": 96574,
+      "webpSize": 10212
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-maroon-color\\f6654258-c896-497a-b0a2-359db68fca72.png",
+      "webp": "\\public\\mens-wallet\\wallet-5-maroon-color\\f6654258-c896-497a-b0a2-359db68fca72.webp",
+      "originalSize": 118458,
+      "webpSize": 13106
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.10 PM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.10 PM (1).webp",
+      "originalSize": 56413,
+      "webpSize": 53432
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.10 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.10 PM.webp",
+      "originalSize": 44624,
+      "webpSize": 42904
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.11 PM (1).jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.11 PM (1).webp",
+      "originalSize": 63287,
+      "webpSize": 62964
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.11 PM.jpeg",
+      "webp": "\\public\\mens-wallet\\wallet-5-maroon-color\\WhatsApp Image 2026-06-25 at 11.13.11 PM.webp",
+      "originalSize": 56529,
+      "webpSize": 56488
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-6\\IMG-20260613-WA0033.jpg",
+      "webp": "\\public\\mens-wallet\\wallet-6\\IMG-20260613-WA0033.webp",
+      "originalSize": 105425,
+      "webpSize": 86332
+    },
+    {
+      "original": "\\public\\mens-wallet\\wallet-ad-image.png",
+      "webp": "\\public\\mens-wallet\\wallet-ad-image.webp",
+      "originalSize": 2271053,
+      "webpSize": 78634
+    },
+    {
+      "original": "\\public\\what-I-want-product-card-look-likr.jpeg",
+      "webp": "\\public\\what-I-want-product-card-look-likr.webp",
+      "originalSize": 61783,
+      "webpSize": 34906
+    }
+  ],
+  "filesFailed": []
+}

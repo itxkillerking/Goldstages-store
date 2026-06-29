@@ -90,6 +90,18 @@ function AppContent() {
     activeModal: 'terms' // terms, privacy, shipping, refund
   });
 
+  // Lock body scroll when overlays are open
+  useEffect(() => {
+    if (isMenuOpen || isSearchOpen || isWishlistOpen || isContactOpen || isAuthOpen || modalState.isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen, isSearchOpen, isWishlistOpen, isContactOpen, isAuthOpen, modalState.isOpen]);
+
   // Listen to hashchange events for routing & loader
   useEffect(() => {
     const hash = window.location.hash || '#/';
@@ -184,21 +196,27 @@ function AppContent() {
   const homeCategories = [
     {
       name: "Knives",
-      image: "/images/chef-damascus.png",
+      image: "/images/chef-damascus.webp",
       href: "#/category/Knives",
       cta: "Shop Knives"
     },
     {
       name: "Jackets",
-      image: "/jackets/WhatsApp Image 2026-05-25 at 7.48.03 PM.jpeg",
+      image: "/jackets/WhatsApp Image 2026-05-25 at 7.48.03 PM.webp",
       href: "#/category/Jackets",
       cta: "Shop Jackets"
     },
     {
       name: "Men's Small Leather Goods",
-      image: "/mens-wallet/wallet-2/IMG-20260613-WA0006.jpg",
+      image: "/mens-wallet/wallet-2/IMG-20260613-WA0006.webp",
       href: "#/category/Men's Small Leather Goods",
       cta: "Shop Leather Goods"
+    },
+    {
+      name: "Fifa World Cup Edition",
+      image: "/mens-wallet/fifa-world-cup-wallet-7/WhatsApp Image 2026-06-26 at 12.05.39 AM.webp",
+      href: "#/product/wl-007",
+      cta: "Shop Limited Edition Wallet"
     }
   ];
 
@@ -219,7 +237,7 @@ function AppContent() {
                   {homeCategories.map((cat) => (
                     <a href={cat.href} key={cat.name} className="lv-category-card">
                       <div className="lv-category-image-wrapper">
-                        <img src={cat.image} alt={cat.name} className="lv-category-image" />
+                        <img loading="lazy" decoding="async" src={cat.image} alt={cat.name} className="lv-category-image" />
                       </div>
                       <div className="lv-category-label-wrapper">
                         <span className="lv-category-name">{cat.name}</span>
@@ -233,8 +251,8 @@ function AppContent() {
               {/* Showcase Banner Section for Knives Early Access */}
               <section className="lv-ad-section" style={{ padding: '0 3rem 6rem 3rem', maxWidth: '1600px', margin: '0 auto', textAlign: 'center' }}>
                 <div style={{ position: 'relative', overflow: 'hidden', width: '100%', marginBottom: '2.5rem', border: '1px solid #e5e5e5' }}>
-                  <img 
-                    src="/knives/knvies-ad-image.png" 
+                  <img loading="lazy" decoding="async" 
+                    src="/knives/knvies-ad-image.webp" 
                     alt="Goldstags Knives Collection" 
                     style={{ width: '100%', height: 'auto', display: 'block' }} 
                   />
@@ -297,8 +315,8 @@ function AppContent() {
                   style={{ display: 'block', cursor: 'pointer', marginBottom: '2.5rem' }}
                 >
                   <div style={{ position: 'relative', overflow: 'hidden', width: '100%', border: '1px solid #e5e5e5' }}>
-                    <img 
-                      src="/jackets/jacket-ad-image-1.png" 
+                    <img loading="lazy" decoding="async" 
+                      src="/jackets/jacket-ad-image-1.webp" 
                       alt="Goldstags Jackets Collection Banner" 
                       style={{ width: '100%', height: 'auto', display: 'block' }} 
                     />
@@ -384,8 +402,8 @@ function AppContent() {
                   style={{ display: 'block', marginBottom: '2.5rem', cursor: 'pointer' }}
                 >
                   <div style={{ position: 'relative', overflow: 'hidden', width: '100%', border: '1px solid #e5e5e5' }}>
-                    <img 
-                      src="/mens-wallet/wallet-ad-image.png" 
+                    <img loading="lazy" decoding="async" 
+                      src="/mens-wallet/wallet-ad-image.webp" 
                       alt="Goldstags Men's Wallet Collection Banner" 
                       style={{ width: '100%', height: 'auto', display: 'block' }} 
                     />
@@ -462,8 +480,8 @@ function AppContent() {
           {/* Category Banner: Top image for Jackets Category Page (Solid navbar page marginTop offset) */}
           {activeCategory === 'Jackets' && (
             <div style={{ width: '100%', borderBottom: '1px solid #e5e5e5', marginTop: '80px' }}>
-              <img 
-                src="/jackets/jacket-ad-image-2.png" 
+              <img loading="lazy" decoding="async" 
+                src="/jackets/jacket-ad-image-2.webp" 
                 alt="Goldstags Jackets Collection Banner" 
                 style={{ width: '100%', height: 'auto', display: 'block' }} 
               />
@@ -730,7 +748,7 @@ function AppContent() {
                 onMouseOut={(e) => e.currentTarget.style.opacity = '1'}
               >
                 <div style={{ width: '80px', height: '80px', backgroundColor: '#f6f5f3', flexShrink: 0, padding: '5px' }}>
-                  <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                  <img loading="lazy" decoding="async" src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div>
                   <h5 style={{ margin: '0 0 0.4rem', fontSize: '0.95rem', fontWeight: 500, fontFamily: 'var(--font-sans)', lineHeight: 1.3, color: '#19110b' }}>{p.title}</h5>
@@ -790,7 +808,7 @@ function AppContent() {
                         setSearchQuery('');
                       }}
                     >
-                      <img src={p.image} alt={p.title} className="lv-suggested-img" />
+                      <img loading="lazy" decoding="async" src={p.image} alt={p.title} className="lv-suggested-img" />
                       <div className="lv-suggested-title">{p.title}</div>
                     </div>
                   ))}
@@ -823,7 +841,7 @@ function AppContent() {
                 if (!item) return null;
                 return (
                   <div key={item.id} className="wishlist-item-card">
-                    <img src={item.image} alt={item.title} className="wishlist-item-img" />
+                    <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="wishlist-item-img" />
                     <div className="wishlist-item-info">
                       <div className="wishlist-item-title">{item.title}</div>
                       <div className="wishlist-item-price">${item.price}</div>

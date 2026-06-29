@@ -272,7 +272,7 @@ export default function WishlistPage({ onOpenAuth }) {
                       textAlign: 'center'
                     }}
                   >
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={primaryImg} 
                       alt={product.title} 
                       style={{ 

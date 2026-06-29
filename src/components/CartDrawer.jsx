@@ -237,7 +237,7 @@ export default function CartDrawer({ isOpen, onClose, onRequireAuth }) {
                 <div className="cart-items-list">
                   {cart.map((item) => (
                     <div className="cart-item" key={item.id}>
-                      <img src={item.image} alt={item.title} className="cart-item-img" />
+                      <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="cart-item-img" />
                       <div className="cart-item-info">
                         <div>
                           <h4 className="cart-item-title">{item.title}</h4>
