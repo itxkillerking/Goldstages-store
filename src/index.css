@@ -360,6 +360,34 @@ button, input, textarea, select {
   border: 1px solid hsl(var(--bg-obsidian));
 }
 
+
+/* --- Hero Banner Image (responsive) --- */
+.hero-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 2.4 / 1;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .hero-banner-img {
+    aspect-ratio: auto;
+    width: 100%;
+    height: 56vw;
+    min-height: 220px;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-banner-img {
+    height: 65vw;
+    min-height: 240px;
+  }
+}
+
 /* --- Hero Section --- */
 .hero-section {
   position: relative;

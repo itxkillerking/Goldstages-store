@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section
       className="lv-hero-responsive animate-fade-in"
-      style={{ width: '100%', backgroundColor: '#000000', position: 'relative' }}
+      style={{ width: '100%', backgroundColor: '#000000', position: 'relative', overflow: 'hidden' }}
     >
       {/* Full-width hero image */}
       <img
@@ -21,7 +21,7 @@ export default function Hero() {
         decoding="sync"
         width="1920"
         height="800"
-        style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '2.4 / 1' }}
+        className="hero-banner-img"
       />
 
       {/* Explore Collection CTA — glass/transparent style, bottom-right */}
